@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AROT.DESIGN · Alejandra Rojas</title>
+<meta name="description" content="Alejandra Rojas – designer in Bogotá, Colombia. Brand identity, graphic design and interactive experiences (Unity, 3D, web) built from systems and nature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=VT323&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the original AROT.DESIGN site — dark, cinematic, terminal-like labels
+   IDEA: a dark stage lit by one spotlight, with the crimson star behind her
+   PICTURE: the original hero photo, the star drifting with the cursor, real project images
+   COLOUR and TYPE: black #000/#111, white, wine #4b0d18, crimson #c2283f; Bebas Neue + VT323 + Anonymous Pro
+   LAYOUT: same order as the original — hero, marquee, about, selected work, all projects, tools, info, contact */
+:root{color-scheme:dark;--bg:#000;--bg2:#0e0e0e;--tile:#111;--ink:#fff;--mute:#c7c7c7;--wine:#4b0d18;--red:#c2283f;--line:#ffffff1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Anonymous Pro",ui-monospace,monospace;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.95;margin:0;letter-spacing:.005em}
+.px{font-family:VT323,monospace}
+.wrap{max-width:1240px;margin:auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.paren{font:clamp(34px,5vw,60px)/1 VT323,monospace;margin:0 0 34px}
+.paren.red{color:var(--red);font-size:clamp(22px,2.4vw,28px)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px max(5vw,16px);background:#000c;backdrop-filter:blur(8px);font:19px VT323,monospace;transition:transform .4s}
+nav.hide{transform:translateY(-100%)}
+nav a{text-decoration:underline;text-underline-offset:4px;padding:8px 4px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover,nav a.on{color:var(--red)}
+.lang{background:none;border:1px solid #fff6;padding:4px 12px;min-height:36px;cursor:pointer;font:19px VT323,monospace}
+.lang:hover{border-color:var(--red);color:var(--red)}
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#0a0a0a}
+.hero .ph{position:absolute;inset:-4%;background:url(img/08220145.webp) center/cover;filter:grayscale(1) contrast(1.05);transform:scale(1.08);animation:zoom 2.4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.star{position:absolute;right:-4vw;top:6vh;width:min(72vw,860px);aspect-ratio:412/397;opacity:0;animation:fadein 1.6s .6s forwards;will-change:transform}
+.star svg{width:100%;height:100%;display:block;transform-origin:50% 55%;animation:sway 9s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-5deg) scale(1.03)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadein{to{opacity:1}}
+.spot{position:absolute;inset:0;background:radial-gradient(circle at var(--x,45%) var(--y,60%),transparent 0,transparent 160px,#000a 520px);pointer-events:none;transition:background .1s}
+.grain{position:absolute;inset:-50%;opacity:.12;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.hero .txt{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(20px,5vh,48px)}
+.hero .tag{font:clamp(18px,1.8vw,22px) VT323,monospace;color:var(--mute)}
+.hero h1{font-size:clamp(64px,13.5vw,220px);line-height:.85;margin-top:6px;display:flex;flex-wrap:wrap;gap:0 .22em}
+.hero h1 .w{display:inline-flex;overflow:hidden}
+.hero h1 .w i{font-style:normal;display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.hero .sub{font:clamp(17px,1.6vw,21px) VT323,monospace;letter-spacing:.04em;margin-top:12px;opacity:0;animation:fadein1 .8s 1.3s forwards}
+@keyframes fadein1{to{opacity:1}}
+.scrolldown{position:absolute;right:max(5vw,16px);bottom:clamp(24px,5vh,52px);font:18px VT323,monospace;writing-mode:vertical-rl;color:var(--mute);animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+/* marquee */
+.mq{background:var(--wine);color:var(--red);overflow:hidden;white-space:nowrap;padding:10px 0;font:clamp(20px,2vw,26px) VT323,monospace;border-block:1px solid #c2283f55}
+.mq div{display:inline-block;animation:mq 40s linear infinite}
+.mq:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px)}
+.about p{margin:0 0 18px;max-width:62ch}
+.facts{display:grid;align-content:start}
+.facts div{padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{font:16px VT323,monospace;color:var(--mute);text-transform:uppercase}
+.facts dd{margin:0}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid #fff;padding:10px 20px;min-height:44px;text-decoration:none;font:20px VT323,monospace;background:none;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:#fff;color:#000}
+.btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(5px)}
+.btn.red{border-color:var(--red);color:var(--red)}.btn.red:hover{background:var(--red);color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1e9e50;margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+/* selected work */
+.sel{display:grid;gap:clamp(56px,8vw,110px)}
+.feat{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.feat:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.feat:nth-child(even) .fi{order:2}
+.fi{overflow:hidden;position:relative;aspect-ratio:16/9;background:#000}
+.fi>img{position:absolute;inset:0}
+.fi img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .6s}
+.feat:hover .fi img{transform:scale(1.05)}
+.fi::after{content:"VIEW CASE ↗";position:absolute;left:16px;bottom:14px;font:20px VT323,monospace;background:#000;padding:4px 12px;transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.feat:hover .fi::after,.feat:focus-visible .fi::after{transform:none}
+.feat h3{font-size:clamp(40px,5.5vw,76px)}
+.feat .num{font:22px VT323,monospace;color:var(--red)}
+.feat .cat{font:19px VT323,monospace;color:var(--mute);margin-top:10px}
+/* all projects */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:34px}
+.head .paren{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{background:none;border:1px solid #fff5;padding:4px 14px;min-height:40px;font:19px VT323,monospace;cursor:pointer;transition:.2s}
+.filters button:hover{border-color:#fff}
+.filters button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 22px}
+.card{all:unset;cursor:pointer;display:grid;gap:10px;transition:opacity .4s,transform .4s}
+.card.hide{display:none}
+.card .fi{aspect-ratio:4/3}
+.card h3{font-size:34px}
+.card .cat{font:18px VT323,monospace;color:var(--mute)}
+.card:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.cover-star{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle,#4b0d18,#000 75%)}
+.cover-star img{width:62%;height:auto;object-fit:contain;animation:spin 30s linear infinite}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.tools{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.tool{flex:0 0 108px;scroll-snap-align:start}}
+.tool{background:var(--tile);aspect-ratio:3/4;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;padding:14px 6px 10px;position:relative;overflow:hidden;border:1px solid #ffffff0d;transition:border-color .3s}
+.tool em{position:absolute;top:6px;left:8px;font:14px VT323,monospace;font-style:normal;color:var(--red)}
+.tool img{width:52%;max-width:64px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.tool span{font:16px VT323,monospace;color:var(--mute);transition:color .3s;white-space:nowrap}
+.tool:hover{border-color:var(--red)}.tool:hover img{transform:scale(1.15) rotate(-6deg)}.tool:hover span{color:#fff}
+/* info */
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.info h3{font-size:30px;margin-bottom:14px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+.list b{display:block;font-weight:700}
+.list small{font:17px VT323,monospace;color:var(--mute)}
+.bar{height:4px;background:#ffffff1a;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{width:var(--w)}
+/* contact */
+.contact{background:var(--wine);position:relative;overflow:hidden}
+.contact .bigstar{position:absolute;right:-10%;top:-20%;width:60%;opacity:.25;pointer-events:none}
+.contact .bigstar svg{display:block;animation:sway 12s ease-in-out infinite}
+.contact h2{font-size:clamp(64px,12vw,190px);position:relative}
+.contact h2 span{color:var(--red);-webkit-text-stroke:0}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:28px 0 40px;position:relative}
+.mail a{font:clamp(24px,3.4vw,44px) VT323,monospace;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:6px}
+.mail a:hover{color:var(--red)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:#ffffff26;border:1px solid #ffffff26;position:relative}
+.links>*{background:var(--wine);padding:16px 18px;text-decoration:none;transition:background .25s}
+.links a:hover{background:var(--red)}
+.links small{display:block;font:16px VT323,monospace;color:#ffffffaa}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:18px max(5vw,16px);font:18px VT323,monospace;color:var(--mute);border-top:1px solid var(--line)}
+/* modal */
+dialog{border:0;padding:0;width:100vw;max-width:100vw;height:100svh;max-height:100svh;margin:0;background:#000;color:#fff;overflow:auto}
+dialog::backdrop{background:#000}
+dialog[open]{animation:dlg .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(40px)}}
+.mtop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px max(5vw,16px);background:#000d;backdrop-filter:blur(8px);font:19px VT323,monospace}
+.mtop button{background:none;border:0;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:4px;font:19px VT323,monospace}
+.mtop button:hover{color:var(--red)}
+.mhero{padding:clamp(30px,5vw,60px) max(5vw,16px) 0}
+.mhero h2{font-size:clamp(56px,10vw,150px)}
+.mhero .paren{margin:0 0 10px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);padding:30px max(5vw,16px)}
+.mgrid p{margin:0 0 16px;max-width:64ch}
+.mgrid ul{margin:0 0 16px;padding-left:18px}
+.mgrid dl{margin:0;border-top:1px solid var(--line)}.mgrid dl div{padding:10px 0;border-bottom:1px solid var(--line)}
+.mgrid dt{font:16px VT323,monospace;color:var(--mute)}.mgrid dd{margin:0}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,16px) 6px;scrollbar-width:thin}
+.gal figure{margin:0;flex:none;scroll-snap-align:center}
+.gal figure.sq{flex:0 0 min(70vw,520px)}
+.gal img{height:min(62svh,560px);width:auto;max-width:88vw;object-fit:cover}
+.gal.one{justify-content:center}.gal.one img{height:auto;max-height:72svh;max-width:100%}
+.galnav{display:flex;gap:10px;justify-content:flex-end;padding:6px max(5vw,16px) 0}
+.galnav button{background:none;border:1px solid #fff6;min-width:44px;min-height:44px;cursor:pointer;font:22px VT323,monospace}
+.galnav button:hover{border-color:var(--red);color:var(--red)}
+.mnext{all:unset;cursor:pointer;display:block;margin:40px max(5vw,16px) 50px;padding-top:24px;border-top:1px solid var(--line)}
+.mnext small{font:19px VT323,monospace;color:var(--mute)}
+.mnext b{display:block;font:400 clamp(44px,8vw,110px)/1 "Bebas Neue";transition:color .3s}
+.mnext:hover b{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:var(--red);padding:8px 18px;font:20px VT323,monospace;transition:transform .35s;z-index:99}
+.toast.show{transform:translate(-50%,0)}
+.cur{position:fixed;left:0;top:0;width:10px;height:10px;background:var(--red);border-radius:50%;pointer-events:none;z-index:100;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;opacity:0}
+.cur.big{width:56px;height:56px;background:#c2283f55;backdrop-filter:invert(1)}
+@media(hover:none){.cur{display:none}}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.about,.info,.mgrid{grid-template-columns:minmax(0,1fr)}.feat,.feat:nth-child(even){grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .fi{order:0}.scrolldown{display:none}}
+@media(max-width:600px){nav{font-size:17px}.hero .star{right:-30vw;top:6vh;width:120vw}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<nav id="nav">
+  <a href="#top" data-i="nHome">HOME</a>
+  <a href="#projects" data-i="nProj">PROJECTS</a>
+  <a href="#info" data-i="nInfo">INFO AND CONTACT</a>
+  <button class="lang" id="lang" aria-label="Cambiar a español / Switch to English">ES</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="ph" id="ph" role="img" aria-label="Alejandra Rojas in a dark studio"></div>
+  <div class="star" id="star" aria-hidden="true"><svg viewBox="0 0 412 397"><path d="M411,101 266,116 215,0 161,130 17,153 125,207 0,396 209,247 379,379 303,182ZM215,48 239,118 186,167 188,152Z" fill="#4b0d18" fill-rule="evenodd"/></svg></div>
+  <div class="spot" id="spot"></div>
+  <div class="grain"></div>
+  <div class="txt">
+    <div class="tag" data-i="tag">(((PORTFOLIO 2026)))</div>
+    <h1 aria-label="Alejandra Rojas"><span class="w"><i>ALEJANDRA</i></span><span class="w"><i style="animation-delay:.12s">ROJAS</i></span></h1>
+    <div class="sub" data-i="sub">BIODESIGN · BRAND IDENTITY · GRAPHIC DIGITAL · UX/UI &amp; INTERACTIVE DESIGN</div>
+  </div>
+  <div class="scrolldown" aria-hidden="true">SCROLL ↓</div>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="paren red rv" data-i="aboutL">(((ABOUT)))</div>
+    <div class="rv">
+      <p data-i="a1">I'm Alejandra, a designer from Universidad de los Andes working across graphic, digital and biodesign. A background in biology shapes how I design: I look for systems, patterns and purpose before aesthetics.</p>
+      <p data-i="a2">My work covers brand identity, editorial design, social media content, email marketing, UI/UX and interactive prototypes and 3D modeling. I've designed campaigns and brand guidelines for real companies, built clickable landing pages in Figma, animated web experiences, and modeled objects in Rhino. I also use AI tools like Midjourney, Adobe Firefly, Photoshop Generative Fill and Figma AI to speed up exploration without losing craft.</p>
+    </div>
+    <div class="rv">
+      <dl class="facts">
+        <div><dt data-i="fB">Based in</dt><dd>Bogotá, Colombia</dd></div>
+        <div><dt data-i="fS">Studies</dt><dd data-i="fSv">Design, minor in Biology · Universidad de los Andes</dd></div>
+        <div><dt data-i="fE">Experience</dt><dd data-i="fEv">+3 years · GRM, Enlace, Uniandes</dd></div>
+        <div><dt data-i="fSt">Status</dt><dd><span class="dot"></span><span data-i="fStv">Open to new projects</span></dd></div>
+      </dl>
+      <a class="btn" href="#info" style="margin-top:26px"><span data-i="more">MORE ABOUT ME</span> <span class="ar">⟶</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="paren rv" data-i="selL">(((SELECTED WORK)))</div>
+    <div class="sel" id="sel"></div>
+  </div>
+</section>
+
+<section class="band" id="projects" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="paren" data-i="allL">(((ALL PROJECTS)))</div>
+      <div class="filters" id="filters" role="group" aria-label="Filter"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="paren rv" data-i="toolsL">(((TOOLS)))</div>
+    <div class="tools rv" id="tools"></div>
+  </div>
+</section>
+
+<section class="band" id="info" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="paren rv" data-i="infoL">(((INFO)))</div>
+    <div class="info">
+      <div class="rv"><h3 data-i="xpH">EXPERIENCE · +3 YEARS</h3><ul class="list" id="xp"></ul>
+        <h3 style="margin-top:34px" data-i="eduH">EDUCATION</h3><ul class="list" id="edu"></ul></div>
+      <div class="rv"><h3 data-i="svcH">SERVICES</h3><ul class="list" id="svc"></ul></div>
+      <div class="rv" id="langbox"><h3 data-i="lgH">LANGUAGES</h3><ul class="list" id="lg"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="bigstar" aria-hidden="true"><svg viewBox="0 0 412 397"><path d="M411,101 266,116 215,0 161,130 17,153 125,207 0,396 209,247 379,379 303,182ZM215,48 239,118 186,167 188,152Z" fill="#c2283f" fill-rule="evenodd"/></svg></div>
+  <div class="wrap rv">
+    <div class="paren" style="margin:0" data-i="cL">(((CONTACT)))</div>
+    <h2 data-i="cH">LET'S WORK <span>TOGETHER</span></h2>
+    <div class="mail"><a href="mailto:alejandrarot.design@gmail.com">alejandrarot.design@gmail.com</a><button class="btn" id="copy" data-i="copy">COPY EMAIL</button></div>
+    <div class="links">
+      <a href="https://www.behance.net/alejandrarojas33" target="_blank" rel="noopener"><small>BEHANCE</small>behance.net/alejandrarojas33 ↗</a>
+      <a href="https://www.linkedin.com/in/alejandra-rojas-jimenez-975216309" target="_blank" rel="noopener"><small>LINKEDIN</small>Alejandra Rojas Jiménez ↗</a>
+      <div><small data-i="ph">PHONE</small>+57 317 759 2912</div>
+      <div><small data-i="loc">LOCATION</small>@AROT.DESIGN · BOGOTÁ, COLOMBIA</div>
+    </div>
+  </div>
+</section>
+<footer><span>@AROT.DESIGN</span><span>BOGOTA, COLOMBIA</span><span data-i="made">MADE BY ALEJANDRA ROJAS</span></footer>
+
+<dialog id="dlg" aria-label="Case study"><div id="mb"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+let L='en';
+const T={en:{nHome:'HOME',nProj:'PROJECTS',nInfo:'INFO AND CONTACT',tag:'(((PORTFOLIO 2026)))',sub:'BIODESIGN · BRAND IDENTITY · GRAPHIC DIGITAL · UX/UI &amp; INTERACTIVE DESIGN',aboutL:'(((ABOUT)))',
+a1:"I'm Alejandra, a designer from Universidad de los Andes working across graphic, digital and biodesign. A background in biology shapes how I design: I look for systems, patterns and purpose before aesthetics.",
+a2:"My work covers brand identity, editorial design, social media content, email marketing, UI/UX and interactive prototypes and 3D modeling. I've designed campaigns and brand guidelines for real companies, built clickable landing pages in Figma, animated web experiences, and modeled objects in Rhino. I also use AI tools like Midjourney, Adobe Firefly, Photoshop Generative Fill and Figma AI to speed up exploration without losing craft.",
+fB:'Based in',fS:'Studies',fSv:'Design, minor in Biology · Universidad de los Andes',fE:'Experience',fEv:'+3 years · GRM, Enlace, Uniandes',fSt:'Status',fStv:'Open to new projects',more:'MORE ABOUT ME',selL:'(((SELECTED WORK)))',allL:'(((ALL PROJECTS)))',toolsL:'(((TOOLS)))',infoL:'(((INFO)))',xpH:'EXPERIENCE · +3 YEARS',eduH:'EDUCATION',svcH:'SERVICES',lgH:'LANGUAGES',cL:'(((CONTACT)))',cH:"LET'S WORK <span>TOGETHER</span>",copy:'COPY EMAIL',copied:'EMAIL COPIED ✓',ph:'PHONE',loc:'LOCATION',made:'MADE BY ALEJANDRA ROJAS',all:'ALL',close:'CLOSE ✕',back:'← ALL PROJECTS',next:'NEXT PROJECT',cat:'CATEGORY',tools:'TOOLS',role:'ROLE',year:'YEAR',deliv:'DELIVERABLES',beh:'VIEW FULL PROJECT ON BEHANCE ↗',prev:'Previous image',nxt:'Next image'},
+es:{nHome:'INICIO',nProj:'PROYECTOS',nInfo:'INFO Y CONTACTO',tag:'(((PORTAFOLIO 2026)))',sub:'BIODISEÑO · IDENTIDAD DE MARCA · GRÁFICO DIGITAL · UX/UI Y DISEÑO INTERACTIVO',aboutL:'(((SOBRE MÍ)))',
+a1:'Soy Alejandra, diseñadora de la Universidad de los Andes y trabajo entre el diseño gráfico, el digital y el biodiseño. Mi formación en biología define cómo diseño: busco sistemas, patrones y propósito antes que estética.',
+a2:'Mi trabajo abarca identidad de marca, diseño editorial, contenido para redes sociales, email marketing, UI/UX, prototipos interactivos y modelado 3D. He diseñado campañas y manuales de marca para empresas reales, landing pages clicables en Figma, experiencias web animadas y objetos modelados en Rhino. También uso herramientas de IA como Midjourney, Adobe Firefly, Relleno generativo de Photoshop y Figma AI para acelerar la exploración sin perder el oficio.',
+fB:'Ubicación',fS:'Estudios',fSv:'Diseño, opción en Biología · Universidad de los Andes',fE:'Experiencia',fEv:'+3 años · GRM, Enlace, Uniandes',fSt:'Estado',fStv:'Disponible para nuevos proyectos',more:'MÁS SOBRE MÍ',selL:'(((TRABAJO SELECCIONADO)))',allL:'(((TODOS LOS PROYECTOS)))',toolsL:'(((HERRAMIENTAS)))',infoL:'(((INFO)))',xpH:'EXPERIENCIA · +3 AÑOS',eduH:'EDUCACIÓN',svcH:'SERVICIOS',lgH:'IDIOMAS',cL:'(((CONTACTO)))',cH:'TRABAJEMOS <span>JUNTOS</span>',copy:'COPIAR CORREO',copied:'CORREO COPIADO ✓',ph:'TELÉFONO',loc:'UBICACIÓN',made:'HECHO POR ALEJANDRA ROJAS',all:'TODOS',close:'CERRAR ✕',back:'← TODOS LOS PROYECTOS',next:'SIGUIENTE PROYECTO',cat:'CATEGORÍA',tools:'HERRAMIENTAS',role:'ROL',year:'AÑO',deliv:'ENTREGABLES',beh:'VER PROYECTO COMPLETO EN BEHANCE ↗',prev:'Imagen anterior',nxt:'Imagen siguiente'}};
+const F={brand:{en:'BRANDING',es:'BRANDING'},inter:{en:'UNITY & 3D',es:'UNITY Y 3D'},web:{en:'WEB',es:'WEB'},camp:{en:'EMAIL & CAMPAIGNS',es:'EMAIL Y CAMPAÑAS'}};
+const P=[
+{id:'palpito',n:'PÁLPITO',f:'brand',img:'4f76c517',gal:['4f76c517','e05fc902','f0f118cb','e4ce0daa','94b2211e'],sel:1,
+ cat:{en:'BRANDING · IDENTITY · GRIEF SUPPORT',es:'BRANDING · IDENTIDAD · ACOMPAÑAMIENTO EN EL DUELO'},
+ d:{en:['The project came from a personal experience of loss and the recognition that traditional farewells do not always provide meaningful support, especially outside religious contexts.','Pálpito reimagines the goodbye as a more human, personal and healing way to navigate grief.'],es:['El proyecto nace de una experiencia personal de pérdida y de reconocer que las despedidas tradicionales no siempre ofrecen un acompañamiento significativo, sobre todo fuera de contextos religiosos.','Pálpito replantea la despedida como una forma más humana, personal y sanadora de transitar el duelo.']}},
+{id:'crowncode',n:'CROWNCODE',f:'brand',img:'44a78ec9',gal:['44a78ec9','75e85daa','89261074','f8ef526f'],
+ cat:{en:'REBRANDING · STREETWEAR',es:'REBRANDING · STREETWEAR'},
+ d:{en:['A rebrand of a Colombian luxury streetwear label.','A celestial concept builds a more distinctive identity that links street culture with the aspirations of its community.'],es:['Rebranding de una marca colombiana de streetwear de lujo.','Un concepto celeste construye una identidad más distintiva, que conecta la cultura urbana con las aspiraciones de su comunidad.']}},
+{id:'beneath',n:'BENEATH THE ROTTEN GROVE',f:'inter',img:'de63bb90',gal:['de63bb90','69a74f3e'],sel:2,tools:'UNITY · 2D ILLUSTRATION · SOUND',link:'https://www.behance.net/gallery/237082985/Beneath-the-Rotten-Grove',
+ cat:{en:'UNITY · 2D ILLUSTRATION',es:'UNITY · ILUSTRACIÓN 2D'},
+ d:{en:['An immersive visual experience developed entirely in Unity using 2D illustrations, inspired by Junji Ito and decaying nature.','Roots, fungi and shadows merge into one living forest. There is no conventional gameplay or dialogue: atmosphere, sound and visual storytelling guide the descent into the soil.'],es:['Una experiencia visual inmersiva desarrollada completamente en Unity con ilustraciones 2D, inspirada en Junji Ito y en la naturaleza en descomposición.','Raíces, hongos y sombras se funden en un solo bosque vivo. No hay jugabilidad convencional ni diálogos: la atmósfera, el sonido y la narrativa visual guían el descenso hacia el suelo.']}},
+{id:'gesath',n:'GESATH',f:'camp',img:'3533d145',gal:['3533d145','2d1a8e93','9502ba4d','f4840a06'],sel:3,tools:'FIGMA · FIGMA AI · AUTO LAYOUT · VARIANTS',role:{en:'Graphic & digital designer',es:'Diseñadora gráfica y digital'},year:'2026',
+ cat:{en:'BRAND APPLICATION · CAMPAIGNS',es:'APLICACIÓN DE MARCA · CAMPAÑAS'},
+ deliv:{en:['Digital brand guide','Campaign in 6 formats: Instagram post, carousel, story, LinkedIn post, LinkedIn banner, Facebook cover','4 emails at 600 px','16:9 sales deck','2-page A4 monthly client report'],es:['Manual de marca digital','Campaña en 6 formatos: post de Instagram, carrusel, story, post de LinkedIn, banner de LinkedIn, portada de Facebook','4 emails de 600 px','Presentación comercial 16:9','Informe mensual para clientes, A4 de 2 páginas']},
+ d:{en:['GESATH is a Bogotá HR outsourcing company offering payroll, temporary staffing, BPO and headhunting. It needed consistent visuals across social media, email and sales material, built from its 2020 brand manual: one recognizable identity across many channels, sizes and audiences.','I turned the manual into a working digital system with logo versions, color roles, a Raleway type scale, service icons, and reusable buttons and cards built with Auto Layout and variants. The "Tu nómina, sin errores" campaign was recomposed for each format’s ratio and reading pattern rather than simply resized. Imagery was generated with Figma AI and selected for a white and blue palette, natural light, diverse people and negative space.','One visual system powers every piece: a change to a component updates the whole campaign, keeping the brand consistent and saving time.'],es:['GESATH es una empresa bogotana de outsourcing de talento humano: nómina, temporales, BPO y headhunting. Necesitaba piezas consistentes en redes, email y material comercial a partir de su manual de marca de 2020: una sola identidad reconocible en muchos canales, tamaños y públicos.','Convertí el manual en un sistema digital vivo con versiones de logo, roles de color, escala tipográfica en Raleway, íconos de servicio y botones y tarjetas reutilizables con Auto Layout y variantes. La campaña "Tu nómina, sin errores" se recompuso para la proporción y el patrón de lectura de cada formato, en lugar de solo redimensionarla. Las imágenes se generaron con Figma AI y se eligieron por su paleta blanca y azul, luz natural, personas diversas y espacio negativo.','Un solo sistema alimenta todas las piezas: al cambiar un componente se actualiza toda la campaña, lo que mantiene la marca consistente y ahorra tiempo.']}},
+{id:'portales',n:'PORTALES DE VIDA',f:'inter',img:'8938fd6e',gal:['8938fd6e','927c112b','4c33a573'],sel:4,tools:'UNITY · 3D · BIODIVERSITY',link:'https://www.behance.net/gallery/239869929/DISO3427-MULTIVERSOS-Y-REALIDADES-EXTENDIDAS',
+ cat:{en:'UNITY · 3D · BIODIVERSITY',es:'UNITY · 3D · BIODIVERSIDAD'},
+ d:{en:['An immersive Unity project depicting three Colombian ecosystems: Páramo, Amazon Rainforest and Savanna.','It began as 2D watercolor illustrations, converted into 3D models that keep their painted texture. Each scene has environmental sound and users can teleport between biomes, in a sensory experience that joins art, technology and biodiversity.'],es:['Un proyecto inmersivo en Unity que muestra tres ecosistemas colombianos: Páramo, Selva Amazónica y Sabana.','Comenzó como ilustraciones en acuarela 2D, convertidas en modelos 3D que conservan su textura pintada. Cada escena tiene sonido ambiental y el usuario puede teletransportarse entre biomas, en una experiencia sensorial que une arte, tecnología y biodiversidad.']}},
+{id:'rotaria',n:'ROTARIA MUSIC FEST',f:'web',star:'54884e88',tools:'HTML · CSS · JAVASCRIPT',
+ cat:{en:'WEB · MUSIC FEST · BOGOTÁ',es:'WEB · FESTIVAL DE MÚSICA · BOGOTÁ'},
+ d:{en:['An interactive web concept for a Bogotá music festival.','A broken star rotates, pulses and reacts to the cursor, and the site recreates a live show with stage lights, orbiting typography and a poster-style lineup.'],es:['Un concepto web interactivo para un festival de música en Bogotá.','Una estrella rota gira, late y reacciona al cursor, y el sitio recrea un show en vivo con luces de escenario, tipografía en órbita y un lineup en formato póster.']}},
+{id:'flex',n:'FLEX ACADEMY',f:'web',img:'ab8e81c3',gal:['ab8e81c3'],tools:'FIGMA · 1440 / 390 PX',
+ cat:{en:'WEB · FIGMA PROTOTYPE',es:'WEB · PROTOTIPO EN FIGMA'},
+ d:{en:['A clickable prototype for a company that teaches people to start and grow short-term rental businesses.','Two paths lead to a free webinar or a strategy call. Every flow is linked screen by screen, including forms, error states, a time picker and confirmation, at 1440 px and 390 px.'],es:['Un prototipo clicable para una empresa que enseña a crear y hacer crecer negocios de renta corta.','Dos rutas llevan a un webinar gratuito o a una llamada de estrategia. Cada flujo está enlazado pantalla por pantalla, con formularios, estados de error, selector de hora y confirmación, a 1440 px y 390 px.']}},
+{id:'grm',n:'GESATH · GRM EMAILS',f:'camp',img:'5249c7c1',gal:['5249c7c1','bc89f52f'],tools:'FIGMA · AUTO LAYOUT · COMPONENTS',
+ cat:{en:'EMAIL MARKETING · 600 PX',es:'EMAIL MARKETING · 600 PX'},
+ d:{en:['Modular email systems for two companies: four emails for GESATH (HR outsourcing) and three for GRM (domestic staff services).','They share headers, cards and CTAs built as components, so new emails can be produced quickly and stay consistent.'],es:['Sistemas modulares de email para dos empresas: cuatro correos para GESATH (outsourcing de talento humano) y tres para GRM (servicios de personal doméstico).','Comparten encabezados, tarjetas y llamados a la acción construidos como componentes, para producir nuevos correos rápido y de forma consistente.']}}];
+const TOOLS=[['FIGMA','c413a8c1','UI'],['ILLUSTRATOR','3b624d66','2D'],['PHOTOSHOP','36d0b2d0','2D'],['INDESIGN','1bfed258','2D'],['CANVA','cb71fbb7','2D'],['PROCREATE','a6325cf1','2D'],['BLENDER','b946b36e','3D'],['RHINO','d4648756','3D'],['UNITY','eb2d5389','3D']];
+const XP=[[{en:'Designer & Creative Direction',es:'Diseñadora y dirección creativa'},'Soluciones Empresariales GRM',{en:'May 2024 – Oct 2026',es:'may 2024 – oct 2026'}],[{en:'Teaching Assistant',es:'Monitora (asistente docente)'},'Universidad de los Andes',{en:'Aug 2025 – May 2026',es:'ago 2025 – may 2026'}],[{en:'Graphic Design & Content Support',es:'Diseño gráfico y apoyo en contenidos'},'Enlace',{en:'May 2023 – Jun 2025',es:'may 2023 – jun 2025'}]];
+const EDU=[[{en:'Design, minor in Biology',es:'Diseño, opción en Biología'},'Universidad de los Andes'],[{en:'High School Diploma (IB & Cambridge)',es:'Bachillerato IB y Cambridge'},'Colegio Nueva Inglaterra']];
+const SVC={en:['Brand identity and visual systems','Social media and digital campaigns','Email marketing','Interactive experiences in Unity and 3D','Web concepts and Figma prototypes'],es:['Identidad de marca y sistemas visuales','Redes sociales y campañas digitales','Email marketing','Experiencias interactivas en Unity y 3D','Conceptos web y prototipos en Figma']};
+const LG=[[{en:'Spanish',es:'Español'},{en:'Native',es:'Nativo'},100],[{en:'English',es:'Inglés'},'C1 · IELTS 7.0',85],[{en:'French',es:'Francés'},'A2',30]];
+const TAGS='BIODESIGN / BRAND IDENTITY / DIGITAL & INTERACTIVE / UNITY 3D / WEB / EMAIL & CAMPAIGNS / ';
+const $=s=>document.querySelector(s),tx=v=>typeof v==='string'?v:v[L],src=k=>`img/${k}.webp`;
+const cover=p=>p.star?`<div class="cover-star"><img src="${src(p.star)}" alt="" loading="lazy"></div>`:`<img src="${src(p.img)}" alt="${p.n}" loading="lazy">`;
+let filt='all';
+function render(){
+ document.documentElement.lang=L;$('#lang').textContent=L==='en'?'ES':'EN';
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=T[L][e.dataset.i];if(v!=null)e.innerHTML=v});
+ $('#mq').textContent=TAGS.repeat(8);
+ $('#sel').innerHTML=P.filter(p=>p.sel).sort((a,b)=>a.sel-b.sel).map(p=>`<button class="feat rv" data-p="${P.indexOf(p)}"><div class="fi">${cover(p)}</div><div><div class="num">(${String(p.sel).padStart(2,'0')})</div><h3>${p.n}</h3><div class="cat">${tx(p.cat)}</div></div></button>`).join('');
+ $('#filters').innerHTML=[['all',T[L].all],...Object.entries(F).map(([k,v])=>[k,v[L]])].map(([k,v])=>`<button data-f="${k}" aria-pressed="${filt===k}">${v}</button>`).join('');
+ $('#grid').innerHTML=P.map((p,i)=>`<button class="card rv${filt==='all'||p.f===filt?'':' hide'}" data-p="${i}"><div class="fi">${cover(p)}</div><h3>${p.n}</h3><div class="cat">${tx(p.cat)}</div></button>`).join('');
+ $('#tools').innerHTML=TOOLS.map(([n,k,g])=>`<div class="tool"><em>${g}</em><img src="${src(k)}" alt="" loading="lazy"><span>${n}</span></div>`).join('');
+ $('#xp').innerHTML=XP.map(x=>`<li><b>${tx(x[0])}</b>${x[1]}<br><small>${tx(x[2])}</small></li>`).join('');
+ $('#edu').innerHTML=EDU.map(x=>`<li><b>${tx(x[0])}</b>${x[1]}</li>`).join('');
+ $('#svc').innerHTML=SVC[L].map(s=>`<li>${s}</li>`).join('');
+ $('#lg').innerHTML=LG.map(l=>`<li><b>${tx(l[0])}</b><small>${tx(l[1])}</small><div class="bar"><i style="--w:${l[2]}%"></i></div></li>`).join('');
+ watch();
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function watch(){document.querySelectorAll('.rv:not(.in)').forEach((e,i)=>{if(e.classList.contains('card'))e.style.transitionDelay=(i%3)*.08+'s';io.observe(e)});io.observe($('#langbox'))}
+
+/* case study */
+const dlg=$('#dlg');let cur=0;
+function openP(i){cur=(i+P.length)%P.length;const p=P[cur],t=T[L],nx=P[(cur+1)%P.length];
+ const meta=[[t.cat,tx(p.cat)],p.tools&&[t.tools,p.tools],p.role&&[t.role,tx(p.role)],p.year&&[t.year,p.year]].filter(Boolean);
+ const imgs=p.star?[p.star]:p.gal;
+ $('#mb').innerHTML=`<div class="mtop"><button id="mback">${t.back}</button><span>@AROT.DESIGN</span><button id="mx">${t.close}</button></div>
+ <div class="mhero"><div class="paren red">(((${F[p.f][L]})))</div><h2>${p.n}</h2></div>
+ ${imgs.length>1?`<div class="galnav"><button id="gp" aria-label="${t.prev}">←</button><button id="gn" aria-label="${t.nxt}">→</button></div>`:''}
+ <div class="gal${imgs.length===1?' one':''}" id="gal" tabindex="0">${imgs.map(k=>p.star?`<figure class="sq"><div class="cover-star" style="height:min(62svh,560px)"><img src="${src(k)}" alt="${p.n}" style="width:50%"></div></figure>`:`<figure><img src="${src(k)}" alt="${p.n}"></figure>`).join('')}</div>
+ <div class="mgrid"><div>${tx(p.d).map(s=>`<p>${s}</p>`).join('')}${p.deliv?`<p class="px" style="font-size:20px;color:var(--red);margin-top:24px">${t.deliv}</p><ul>${p.deliv[L].map(d=>`<li>${d}</li>`).join('')}</ul>`:''}
+ ${p.link?`<a class="btn red" href="${p.link}" target="_blank" rel="noopener" style="margin-top:10px">${t.beh}</a>`:''}</div>
+ <dl>${meta.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
+ <button class="mnext" id="mn"><small>${t.next} →</small><b>${nx.n}</b></button>`;
+ $('#mx').onclick=$('#mback').onclick=()=>dlg.close();$('#mn').onclick=()=>openP(cur+1);
+ const g=$('#gal'),mv=d=>g.scrollBy({left:d*g.clientWidth*.8,behavior:'smooth'});
+ if($('#gp')){$('#gp').onclick=()=>mv(-1);$('#gn').onclick=()=>mv(1)}
+ g.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();mv(1)}if(e.key==='ArrowLeft'){e.preventDefault();mv(-1)}};
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;try{history.replaceState(null,'','#'+p.id)}catch(e){}}
+dlg.addEventListener('close',()=>{try{history.replaceState(null,'',' ')}catch(e){}});
+
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');
+ if(f){filt=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===f));
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',!(filt==='all'||P[c.dataset.p].f===filt)));return}
+ const c=e.target.closest('[data-p]');if(c)openP(+c.dataset.p)});
+$('#lang').onclick=()=>{L=L==='en'?'es':'en';try{localStorage.setItem('arot-lang',L)}catch(e){}render();document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('alejandrarot.design@gmail.com');toast(T[L].copied)}catch(e){toast('alejandrarot.design@gmail.com')}};
+
+/* nav hide on scroll down, active section */
+let ly=0;addEventListener('scroll',()=>{const y=scrollY;$('#nav').classList.toggle('hide',y>ly&&y>300);ly=y;
+ let on='top';for(const s of ['projects','info']){if(document.getElementById(s).getBoundingClientRect().top<160)on=s}
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on));
+ if(y<innerHeight){$('#ph').style.translate=`0 ${y*.25}px`;$('#star').style.translate=`${mxS}px ${y*.12+myS}px`}},{passive:true});
+
+/* hero: spotlight + star follow the cursor */
+let mxS=0,myS=0;const hero=$('.hero'),spot=$('#spot');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ spot.style.setProperty('--x',x*100+'%');spot.style.setProperty('--y',y*100+'%');mxS=(x-.5)*-40;myS=(y-.5)*-30;$('#star').style.translate=`${mxS}px ${scrollY*.12+myS}px`});
+
+/* cursor */
+const cu=$('#cur');addEventListener('pointermove',e=>{cu.style.opacity=1;cu.style.left=e.clientX+'px';cu.style.top=e.clientY+'px';cu.classList.toggle('big',!!e.target.closest('.feat,.card,a,button,.tool'))});
+
+try{const s=localStorage.getItem('arot-lang');if(s)L=s}catch(e){}
+render();
+const h=location.hash.slice(1),pi=P.findIndex(p=>p.id===h);if(pi>-1)openP(pi);
+}
+</script>
+</body>
+</html>
