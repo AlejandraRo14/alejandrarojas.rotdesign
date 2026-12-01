@@ -167,6 +167,9 @@ dialog[open]{animation:dlg .5s cubic-bezier(.2,.8,.2,1)}
 .mnext small{font:19px VT323,monospace;color:var(--mute)}
 .mnext b{display:block;font:400 clamp(44px,8vw,110px)/1 "Bebas Neue";transition:color .3s}
 .mnext:hover b{color:var(--red)}
+.btn.livebtn{margin:22px 0 14px;background:var(--red);color:#fff;border-color:var(--red)}.btn.livebtn:hover{background:#fff;color:#000;border-color:#fff}
+.ldot{width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block;animation:pulse 1.4s infinite}
+.livetag{position:absolute;top:12px;left:12px;z-index:1;display:flex;align-items:center;gap:8px;background:var(--red);padding:2px 10px;font:17px VT323,monospace}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:var(--red);padding:8px 18px;font:20px VT323,monospace;transition:transform .35s;z-index:99}
 .toast.show{transform:translate(-50%,0)}
 .cur{position:fixed;left:0;top:0;width:10px;height:10px;background:var(--red);border-radius:50%;pointer-events:none;z-index:100;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;opacity:0}
@@ -283,11 +286,11 @@ let L='en';
 const T={en:{nHome:'HOME',nProj:'PROJECTS',nInfo:'INFO AND CONTACT',tag:'(((PORTFOLIO 2026)))',sub:'BIODESIGN · BRAND IDENTITY · GRAPHIC DIGITAL · UX/UI &amp; INTERACTIVE DESIGN',aboutL:'(((ABOUT)))',
 a1:"I'm Alejandra, a designer from Universidad de los Andes working across graphic, digital and biodesign. A background in biology shapes how I design: I look for systems, patterns and purpose before aesthetics.",
 a2:"My work covers brand identity, editorial design, social media content, email marketing, UI/UX and interactive prototypes and 3D modeling. I've designed campaigns and brand guidelines for real companies, built clickable landing pages in Figma, animated web experiences, and modeled objects in Rhino. I also use AI tools like Midjourney, Adobe Firefly, Photoshop Generative Fill and Figma AI to speed up exploration without losing craft.",
-fB:'Based in',fS:'Studies',fSv:'Design, minor in Biology · Universidad de los Andes',fE:'Experience',fEv:'+3 years · GRM, Enlace, Uniandes',fSt:'Status',fStv:'Open to new projects',more:'MORE ABOUT ME',selL:'(((SELECTED WORK)))',allL:'(((ALL PROJECTS)))',toolsL:'(((TOOLS)))',infoL:'(((INFO)))',xpH:'EXPERIENCE · +3 YEARS',eduH:'EDUCATION',svcH:'SERVICES',lgH:'LANGUAGES',cL:'(((CONTACT)))',cH:"LET'S WORK <span>TOGETHER</span>",copy:'COPY EMAIL',copied:'EMAIL COPIED ✓',ph:'PHONE',loc:'LOCATION',made:'MADE BY ALEJANDRA ROJAS',all:'ALL',close:'CLOSE ✕',back:'← ALL PROJECTS',next:'NEXT PROJECT',cat:'CATEGORY',tools:'TOOLS',role:'ROLE',year:'YEAR',deliv:'DELIVERABLES',beh:'VIEW FULL PROJECT ON BEHANCE ↗',prev:'Previous image',nxt:'Next image'},
+fB:'Based in',fS:'Studies',fSv:'Design, minor in Biology · Universidad de los Andes',fE:'Experience',fEv:'+3 years · GRM, Enlace, Uniandes',fSt:'Status',fStv:'Open to new projects',more:'MORE ABOUT ME',selL:'(((SELECTED WORK)))',allL:'(((ALL PROJECTS)))',toolsL:'(((TOOLS)))',infoL:'(((INFO)))',xpH:'EXPERIENCE · +3 YEARS',eduH:'EDUCATION',svcH:'SERVICES',lgH:'LANGUAGES',cL:'(((CONTACT)))',cH:"LET'S WORK <span>TOGETHER</span>",copy:'COPY EMAIL',copied:'EMAIL COPIED ✓',ph:'PHONE',loc:'LOCATION',made:'MADE BY ALEJANDRA ROJAS',all:'ALL',close:'CLOSE ✕',back:'← ALL PROJECTS',next:'NEXT PROJECT',cat:'CATEGORY',tools:'TOOLS',role:'ROLE',year:'YEAR',deliv:'DELIVERABLES',beh:'VIEW FULL PROJECT ON BEHANCE ↗',site:'VIEW LIVE SITE ↗',proto:'VIEW LIVE PROTOTYPE ↗',live:'LIVE',prev:'Previous image',nxt:'Next image'},
 es:{nHome:'INICIO',nProj:'PROYECTOS',nInfo:'INFO Y CONTACTO',tag:'(((PORTAFOLIO 2026)))',sub:'BIODISEÑO · IDENTIDAD DE MARCA · GRÁFICO DIGITAL · UX/UI Y DISEÑO INTERACTIVO',aboutL:'(((SOBRE MÍ)))',
 a1:'Soy Alejandra, diseñadora de la Universidad de los Andes y trabajo entre el diseño gráfico, el digital y el biodiseño. Mi formación en biología define cómo diseño: busco sistemas, patrones y propósito antes que estética.',
 a2:'Mi trabajo abarca identidad de marca, diseño editorial, contenido para redes sociales, email marketing, UI/UX, prototipos interactivos y modelado 3D. He diseñado campañas y manuales de marca para empresas reales, landing pages clicables en Figma, experiencias web animadas y objetos modelados en Rhino. También uso herramientas de IA como Midjourney, Adobe Firefly, Relleno generativo de Photoshop y Figma AI para acelerar la exploración sin perder el oficio.',
-fB:'Ubicación',fS:'Estudios',fSv:'Diseño, opción en Biología · Universidad de los Andes',fE:'Experiencia',fEv:'+3 años · GRM, Enlace, Uniandes',fSt:'Estado',fStv:'Disponible para nuevos proyectos',more:'MÁS SOBRE MÍ',selL:'(((TRABAJO SELECCIONADO)))',allL:'(((TODOS LOS PROYECTOS)))',toolsL:'(((HERRAMIENTAS)))',infoL:'(((INFO)))',xpH:'EXPERIENCIA · +3 AÑOS',eduH:'EDUCACIÓN',svcH:'SERVICIOS',lgH:'IDIOMAS',cL:'(((CONTACTO)))',cH:'TRABAJEMOS <span>JUNTOS</span>',copy:'COPIAR CORREO',copied:'CORREO COPIADO ✓',ph:'TELÉFONO',loc:'UBICACIÓN',made:'HECHO POR ALEJANDRA ROJAS',all:'TODOS',close:'CERRAR ✕',back:'← TODOS LOS PROYECTOS',next:'SIGUIENTE PROYECTO',cat:'CATEGORÍA',tools:'HERRAMIENTAS',role:'ROL',year:'AÑO',deliv:'ENTREGABLES',beh:'VER PROYECTO COMPLETO EN BEHANCE ↗',prev:'Imagen anterior',nxt:'Imagen siguiente'}};
+fB:'Ubicación',fS:'Estudios',fSv:'Diseño, opción en Biología · Universidad de los Andes',fE:'Experiencia',fEv:'+3 años · GRM, Enlace, Uniandes',fSt:'Estado',fStv:'Disponible para nuevos proyectos',more:'MÁS SOBRE MÍ',selL:'(((TRABAJO SELECCIONADO)))',allL:'(((TODOS LOS PROYECTOS)))',toolsL:'(((HERRAMIENTAS)))',infoL:'(((INFO)))',xpH:'EXPERIENCIA · +3 AÑOS',eduH:'EDUCACIÓN',svcH:'SERVICIOS',lgH:'IDIOMAS',cL:'(((CONTACTO)))',cH:'TRABAJEMOS <span>JUNTOS</span>',copy:'COPIAR CORREO',copied:'CORREO COPIADO ✓',ph:'TELÉFONO',loc:'UBICACIÓN',made:'HECHO POR ALEJANDRA ROJAS',all:'TODOS',close:'CERRAR ✕',back:'← TODOS LOS PROYECTOS',next:'SIGUIENTE PROYECTO',cat:'CATEGORÍA',tools:'HERRAMIENTAS',role:'ROL',year:'AÑO',deliv:'ENTREGABLES',beh:'VER PROYECTO COMPLETO EN BEHANCE ↗',site:'VER SITIO EN VIVO ↗',proto:'VER PROTOTIPO EN VIVO ↗',live:'EN VIVO',prev:'Imagen anterior',nxt:'Imagen siguiente'}};
 const F={brand:{en:'BRANDING',es:'BRANDING'},inter:{en:'UNITY & 3D',es:'UNITY Y 3D'},web:{en:'WEB',es:'WEB'},camp:{en:'EMAIL & CAMPAIGNS',es:'EMAIL Y CAMPAÑAS'}};
 const P=[
 {id:'palpito',n:'PÁLPITO',f:'brand',img:'4f76c517',gal:['4f76c517','e05fc902','f0f118cb','e4ce0daa','94b2211e'],sel:1,
@@ -306,10 +309,10 @@ const P=[
 {id:'portales',n:'PORTALES DE VIDA',f:'inter',img:'8938fd6e',gal:['8938fd6e','927c112b','4c33a573'],sel:4,tools:'UNITY · 3D · BIODIVERSITY',link:'https://www.behance.net/gallery/239869929/DISO3427-MULTIVERSOS-Y-REALIDADES-EXTENDIDAS',
  cat:{en:'UNITY · 3D · BIODIVERSITY',es:'UNITY · 3D · BIODIVERSIDAD'},
  d:{en:['An immersive Unity project depicting three Colombian ecosystems: Páramo, Amazon Rainforest and Savanna.','It began as 2D watercolor illustrations, converted into 3D models that keep their painted texture. Each scene has environmental sound and users can teleport between biomes, in a sensory experience that joins art, technology and biodiversity.'],es:['Un proyecto inmersivo en Unity que muestra tres ecosistemas colombianos: Páramo, Selva Amazónica y Sabana.','Comenzó como ilustraciones en acuarela 2D, convertidas en modelos 3D que conservan su textura pintada. Cada escena tiene sonido ambiental y el usuario puede teletransportarse entre biomas, en una experiencia sensorial que une arte, tecnología y biodiversidad.']}},
-{id:'rotaria',n:'ROTARIA MUSIC FEST',f:'web',star:'54884e88',tools:'HTML · CSS · JAVASCRIPT',
+{id:'rotaria',n:'ROTARIA MUSIC FEST',f:'web',star:'54884e88',live:['https://alejandraro14.github.io/ROTARIA/E06-Grafica-y-animaciones/','site'],tools:'HTML · CSS · JAVASCRIPT',
  cat:{en:'WEB · MUSIC FEST · BOGOTÁ',es:'WEB · FESTIVAL DE MÚSICA · BOGOTÁ'},
  d:{en:['An interactive web concept for a Bogotá music festival.','A broken star rotates, pulses and reacts to the cursor, and the site recreates a live show with stage lights, orbiting typography and a poster-style lineup.'],es:['Un concepto web interactivo para un festival de música en Bogotá.','Una estrella rota gira, late y reacciona al cursor, y el sitio recrea un show en vivo con luces de escenario, tipografía en órbita y un lineup en formato póster.']}},
-{id:'flex',n:'FLEX ACADEMY',f:'web',img:'ab8e81c3',gal:['ab8e81c3'],tools:'FIGMA · 1440 / 390 PX',
+{id:'flex',n:'FLEX ACADEMY',f:'web',img:'ab8e81c3',live:['https://www.figma.com/proto/k6I7lYdPZ7uifqJUxgrfAm/Flex-Academy-%E2%80%93-Landing-page?node-id=15-80&page-id=0%3A1&starting-point-node-id=15%3A80&scaling=scale-down&content-scaling=fixed','proto'],gal:['ab8e81c3'],tools:'FIGMA · 1440 / 390 PX',
  cat:{en:'WEB · FIGMA PROTOTYPE',es:'WEB · PROTOTIPO EN FIGMA'},
  d:{en:['A clickable prototype for a company that teaches people to start and grow short-term rental businesses.','Two paths lead to a free webinar or a strategy call. Every flow is linked screen by screen, including forms, error states, a time picker and confirmation, at 1440 px and 390 px.'],es:['Un prototipo clicable para una empresa que enseña a crear y hacer crecer negocios de renta corta.','Dos rutas llevan a un webinar gratuito o a una llamada de estrategia. Cada flujo está enlazado pantalla por pantalla, con formularios, estados de error, selector de hora y confirmación, a 1440 px y 390 px.']}},
 {id:'grm',n:'GESATH · GRM EMAILS',f:'camp',img:'5249c7c1',gal:['5249c7c1','bc89f52f'],tools:'FIGMA · AUTO LAYOUT · COMPONENTS',
@@ -330,7 +333,7 @@ function render(){
  $('#mq').textContent=TAGS.repeat(8);
  $('#sel').innerHTML=P.filter(p=>p.sel).sort((a,b)=>a.sel-b.sel).map(p=>`<button class="feat rv" data-p="${P.indexOf(p)}"><div class="fi">${cover(p)}</div><div><div class="num">(${String(p.sel).padStart(2,'0')})</div><h3>${p.n}</h3><div class="cat">${tx(p.cat)}</div></div></button>`).join('');
  $('#filters').innerHTML=[['all',T[L].all],...Object.entries(F).map(([k,v])=>[k,v[L]])].map(([k,v])=>`<button data-f="${k}" aria-pressed="${filt===k}">${v}</button>`).join('');
- $('#grid').innerHTML=P.map((p,i)=>`<button class="card rv${filt==='all'||p.f===filt?'':' hide'}" data-p="${i}"><div class="fi">${cover(p)}</div><h3>${p.n}</h3><div class="cat">${tx(p.cat)}</div></button>`).join('');
+ $('#grid').innerHTML=P.map((p,i)=>`<button class="card rv${filt==='all'||p.f===filt?'':' hide'}" data-p="${i}"><div class="fi">${cover(p)}${p.live?`<span class="livetag"><span class="ldot"></span>${T[L].live}</span>`:''}</div><h3>${p.n}</h3><div class="cat">${tx(p.cat)}</div></button>`).join('');
  $('#tools').innerHTML=TOOLS.map(([n,k,g])=>`<div class="tool"><em>${g}</em><img src="${src(k)}" alt="" loading="lazy"><span>${n}</span></div>`).join('');
  $('#xp').innerHTML=XP.map(x=>`<li><b>${tx(x[0])}</b>${x[1]}<br><small>${tx(x[2])}</small></li>`).join('');
  $('#edu').innerHTML=EDU.map(x=>`<li><b>${tx(x[0])}</b>${x[1]}</li>`).join('');
@@ -347,11 +350,11 @@ function openP(i){cur=(i+P.length)%P.length;const p=P[cur],t=T[L],nx=P[(cur+1)%P
  const meta=[[t.cat,tx(p.cat)],p.tools&&[t.tools,p.tools],p.role&&[t.role,tx(p.role)],p.year&&[t.year,p.year]].filter(Boolean);
  const imgs=p.star?[p.star]:p.gal;
  $('#mb').innerHTML=`<div class="mtop"><button id="mback">${t.back}</button><span>@AROT.DESIGN</span><button id="mx">${t.close}</button></div>
- <div class="mhero"><div class="paren red">(((${F[p.f][L]})))</div><h2>${p.n}</h2></div>
+ <div class="mhero"><div class="paren red">(((${F[p.f][L]})))</div><h2>${p.n}</h2>${p.live?`<a class="btn red livebtn" href="${p.live[0]}" target="_blank" rel="noopener"><span class="ldot"></span>${t[p.live[1]]}</a>`:''}</div>
  ${imgs.length>1?`<div class="galnav"><button id="gp" aria-label="${t.prev}">←</button><button id="gn" aria-label="${t.nxt}">→</button></div>`:''}
  <div class="gal${imgs.length===1?' one':''}" id="gal" tabindex="0">${imgs.map(k=>p.star?`<figure class="sq"><div class="cover-star" style="height:min(62svh,560px)"><img src="${src(k)}" alt="${p.n}" style="width:50%"></div></figure>`:`<figure><img src="${src(k)}" alt="${p.n}"></figure>`).join('')}</div>
  <div class="mgrid"><div>${tx(p.d).map(s=>`<p>${s}</p>`).join('')}${p.deliv?`<p class="px" style="font-size:20px;color:var(--red);margin-top:24px">${t.deliv}</p><ul>${p.deliv[L].map(d=>`<li>${d}</li>`).join('')}</ul>`:''}
- ${p.link?`<a class="btn red" href="${p.link}" target="_blank" rel="noopener" style="margin-top:10px">${t.beh}</a>`:''}</div>
+ ${p.live?`<a class="btn" href="${p.live[0]}" target="_blank" rel="noopener" style="margin:10px 10px 0 0">${t[p.live[1]]}</a>`:''}${p.link?`<a class="btn red" href="${p.link}" target="_blank" rel="noopener" style="margin-top:10px">${t.beh}</a>`:''}</div>
  <dl>${meta.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
  <button class="mnext" id="mn"><small>${t.next} →</small><b>${nx.n}</b></button>`;
  $('#mx').onclick=$('#mback').onclick=()=>dlg.close();$('#mn').onclick=()=>openP(cur+1);
@@ -385,7 +388,7 @@ const cu=$('#cur');addEventListener('pointermove',e=>{cu.style.opacity=1;cu.styl
 
 try{const s=localStorage.getItem('arot-lang');if(s)L=s}catch(e){}
 render();
-const h=location.hash.slice(1),pi=P.findIndex(p=>p.id===h);if(pi>-1)openP(pi);
+const route=()=>{const h=location.hash.slice(1),pi=P.findIndex(p=>p.id===h);if(pi>-1&&!(dlg.open&&cur===pi))openP(pi)};route();addEventListener('hashchange',route);
 }
 </script>
 </body>
