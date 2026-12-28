@@ -20,11 +20,12 @@ const rotaria=(async()=>{
  const h=480,w=h*star.naturalWidth/star.naturalHeight;x.drawImage(star,1440-w-52,48,w,h);
  x.fillStyle='#fff';x.font='400 430px "Bebas Neue",Impact,sans-serif';x.textBaseline='alphabetic';x.fillText('ROTARIA',52,850);
  return rotariaURL=c.toDataURL('image/png')})();
+const dims=p=>SIZE[p.star?'rotaria':p.img],ratio=p=>dims(p)[0]/dims(p)[1];
 const fillRotaria=()=>rotaria.then(u=>$$('[data-rotaria]').forEach(i=>i.src=u)).catch(()=>{});
-const cover=(p,alt=p.n)=>p.star?`<img data-rotaria${rotariaURL?` src="${rotariaURL}"`:''} alt="${alt}">`:`<img src="${src(p.img)}" alt="${alt}"${p.top?' style="object-position:top"':''}>`;
+const cover=(p,alt=p.n)=>p.star?`<img data-rotaria${rotariaURL?` src="${rotariaURL}"`:''} alt="${alt}">`:`<img src="${src(p.img)}" alt="${alt}">`;
 
 /* ---------- páginas del libro: segunda imagen de cada proyecto ---------- */
-const DETAIL={palpito:'e05fc902',beneath:'69a74f3e',gesath:'gesath-email2',portales:'927c112b'};
+const DETAIL={palpito:'e05fc902',beneath:'69a74f3e',gesath:'gesath-post',portales:'927c112b'};
 const firstSentence=s=>(s.match(/^.*?[.:](?=\s|$)/)||[s])[0].replace(/:$/,'.');
 
 /* ---------- contenido ---------- */
@@ -33,9 +34,9 @@ function render(){
  document.documentElement.lang=L;$('#lang').textContent=L==='en'?'ES':'EN';
  $$('[data-i]').forEach(e=>{const v=T[L][e.dataset.i];if(v!=null)e.innerHTML=v});
  $('#mq').textContent=TAGS.repeat(8);
- $('#track').innerHTML=P.filter(p=>p.sel).sort((a,b)=>a.sel-b.sel).map(p=>`<button class="spread s${p.sel}" data-p="${P.indexOf(p)}"><span class="sp-a">${cover(p)}</span><span class="sp-b"><img src="${src(DETAIL[p.id])}" alt="" loading="lazy"></span><span class="sp-t"><span class="sp-n">(${pad(p.sel)})</span><span class="sp-h">${p.n}</span><span class="sp-p">${firstSentence(p.d[L][0])}</span></span></button>`).join('');
+ $('#track').innerHTML=P.filter(p=>p.sel).sort((a,b)=>a.sel-b.sel).map(p=>`<button class="spread s${p.sel}" data-p="${P.indexOf(p)}"><span class="sp-a" style="aspect-ratio:${ratio(p).toFixed(4)}">${cover(p)}</span><span class="sp-b" style="aspect-ratio:${(SIZE[DETAIL[p.id]][0]/SIZE[DETAIL[p.id]][1]).toFixed(4)}"><img src="${src(DETAIL[p.id])}" alt="" loading="lazy"></span><span class="sp-t"><span class="sp-n">(${pad(p.sel)})</span><span class="sp-h">${p.n}</span><span class="sp-p">${firstSentence(p.d[L][0])}</span></span></button>`).join('');
  $('#filters').innerHTML=[['all',T[L].all],...Object.entries(F).map(([k,v])=>[k,v[L]])].map(([k,v])=>`<button data-f="${k}" aria-pressed="${filt===k}">${v}</button>`).join('');
- $('#grid').innerHTML=P.map((p,i)=>`<button class="ix ix-${p.id}" data-p="${i}"><span class="ix-img">${cover(p,'')}</span><span class="ix-txt"><span class="ix-n">${pad(i+1)}</span><span class="ix-t">${p.n}</span><span class="ix-c">${tx(p.cat)}${p.live?` · ${T[L].live}`:''}</span></span></button>`).join('');
+ $('#grid').innerHTML=P.map((p,i)=>`<button class="ix ix-${p.id}" data-p="${i}"><span class="ix-img" style="aspect-ratio:${ratio(p).toFixed(4)}">${cover(p,'')}</span><span class="ix-txt"><span class="ix-n">${pad(i+1)}</span><span class="ix-t">${p.n}</span><span class="ix-c">${tx(p.cat)}${p.live?` · ${T[L].live}`:''}</span></span></button>`).join('');
  placeFiltered();
  $('#tools').innerHTML=TOOLS.map(([n,k,g])=>`<li class="tool"><span>${n}</span><img src="${src(k)}" alt="" loading="lazy"><em>${g}</em></li>`).join('');
  $('#xp').innerHTML=XP.map(x=>`<li><span>${tx(x[0])}</span><span>${x[1]}</span><small>${tx(x[2])}</small></li>`).join('');
@@ -102,31 +103,30 @@ addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;spl
 document.fonts.ready.then(()=>{splitLead();fitContact()});
 
 /* ---------- vista de caso ---------- */
-const dlg=$('#dlg'),sheet=$('#mb'),TALL=/^grm-/;
+const dlg=$('#dlg'),sheet=$('#mb');
 let cur=0,origin=null,busy=false;
 function fill(i){
  cur=(i+P.length)%P.length;const p=P[cur],t=T[L],nx=P[(cur+1)%P.length];
  const meta=[[t.cat,tx(p.cat)],p.tools&&[t.tools,p.tools],p.role&&[t.role,tx(p.role)],p.year&&[t.year,p.year]].filter(Boolean);
- const imgs=(p.gal||[]).filter((k,_,a)=>TALL.test(k)||k!==p.img||a.length===1),tall=imgs.filter(k=>TALL.test(k)),wide=imgs.filter(k=>!TALL.test(k));
- const im=k=>`<img src="${src(k)}" alt="${p.n}">`;
  const go=[p.live&&`<a class="btn" href="${p.live[0]}" target="_blank" rel="noopener">${t[p.live[1]]}</a>`,p.link&&`<a class="btn" href="${p.link}" target="_blank" rel="noopener">${t.beh}</a>`].filter(Boolean).join('');
- // las piezas altas van completas, en columnas de máximo 640 px
- const cols=innerWidth>900&&tall.length>1?[tall.filter((_,k)=>k%2===0),tall.filter((_,k)=>k%2)]:tall.length?[tall]:[];
  // galería por filas: todas las piezas de una fila comparten altura
- const pic=k=>`<img src="${src(k)}" alt="${p.n}" width="${SIZE[k][0]}" height="${SIZE[k][1]}" loading="lazy">`;
- const rowsHTML=p.rows&&`<div class="gal-rows">${p.rows.map(r=>r.cols?`<div class="gr-cols">${r.cols.map(c=>`<div>${c.map(k=>`<figure>${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`:`<div class="gr n${r.length}">${r.map(k=>`<figure style="flex:${(SIZE[k][0]/SIZE[k][1]).toFixed(4)} 1 0">${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`;
+ const pic=k=>`<img class="p" src="${src(k)}" alt="${p.n}" width="${SIZE[k][0]}" height="${SIZE[k][1]}" loading="lazy">`;
+ const rowsHTML=p.rows&&`<div class="gal-rows">${p.rows.map(r=>r.cols?`<div class="gr-cols">${r.cols.map(c=>`<div>${c.map(k=>`<figure>${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`:`<div class="gr n${r.length}">${r.map(k=>`<figure style="flex:${(SIZE[k][0]/SIZE[k][1]).toFixed(4)} 1 0;max-width:${SIZE[k][0]}px">${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`;
  sheet.innerHTML=`<div class="mtop"><button id="mback">${t.back}</button><button id="mx">${t.close}</button></div>
- <div class="c-cover${p.star?' whole':''}">${cover(p)}</div>
+ <div class="c-top"><div class="c-cover" style="--r:${ratio(p).toFixed(4)};--w:${dims(p)[0]}px">${cover(p)}</div></div>
  <div class="c-head"><p class="c-k">${F[p.f][L]}</p><h2 id="ctitle">${p.n}</h2></div>
  <div class="c-text g12"><div class="c-main">${p.d[L].map(s=>`<p>${s}</p>`).join('')}${p.deliv?`<h3>${t.deliv}</h3><ul>${p.deliv[L].map(d=>`<li>${d}</li>`).join('')}</ul>`:''}${go?`<div class="c-go">${go}</div>`:''}</div>
  <dl class="facts">${meta.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
- ${rowsHTML||''}${imgs.length?`<div class="gal">${wide.map((k,n)=>`<figure${wide.length%2&&!n?' class="full"':''}>${im(k)}</figure>`).join('')}${cols.map(c=>`<div class="tallcol${cols.length===1?' full':''}">${c.map(k=>`<figure>${im(k)}</figure>`).join('')}</div>`).join('')}</div>`:''}
+ ${rowsHTML||''}
  <button class="mnext" id="mn"><small>${t.next} →</small><b>${nx.n}</b></button>`;
- fillRotaria();sheet.scrollTop=0;
+ fillRotaria();sheet.scrollTop=0;stickCols();
  $('#mx').onclick=$('#mback').onclick=closeP;
  $('#mn').onclick=()=>{origin=null;fill(cur+1);$('#mx').focus({preventScroll:true});if(motion)sheet.animate([{opacity:0},{opacity:1}],{duration:350,easing:'linear'})};
  try{history.replaceState(null,'','#'+p.id)}catch(e){}
 }
+// la columna corta acompaña a la larga mientras se recorre
+function stickCols(){$$('.gr-cols',sheet).forEach(g=>[...g.children].forEach(c=>{c.style.top=Math.min(70,sheet.clientHeight-c.offsetHeight-24)+'px'}))}
+addEventListener('resize',()=>{if(dlg.open)stickCols()});
 // La imagen viaja entre su sitio y la portada; object-fit evita que se estire
 function fly(from,to,ms){
  const p=P[cur],f=document.createElement('div');f.className='fly';f.innerHTML=cover(p,'');dlg.append(f);
@@ -139,24 +139,23 @@ async function openP(i,from){
  if(busy)return;
  if(dlg.open){origin=null;fill(i);return}
  origin=from||null;fill(i);
- dlg.showModal();$('#mx').focus({preventScroll:true});emit('arot:open');
+ dlg.showModal();stickCols();$('#mx').focus({preventScroll:true});emit('arot:open');
  const r=home(),c=$('.c-cover',sheet);
  if(!motion||P[cur].star&&!rotariaURL)return;
  if(!seen(r)){sheet.animate([{opacity:0},{opacity:1}],{duration:350,easing:'linear'});return}
  busy=true;c.style.visibility='hidden';if(origin.el)origin.el.style.visibility='hidden';
  sheet.animate([{opacity:0},{opacity:1}],{duration:420,easing:'linear'});
- const f=fly(r,P[cur].star?contain(c.getBoundingClientRect()):c.getBoundingClientRect(),800);
+ const f=fly(r,c.getBoundingClientRect(),800);
  try{await f.done}catch(e){}
  c.style.visibility='';f.el.remove();busy=false;
 }
-const contain=r=>{const w=Math.min(r.width,r.height*1.6),h=w/1.6;return{left:r.left+(r.width-w)/2,top:r.top+(r.height-h)/2,width:w,height:h}};
 async function closeP(){
  if(busy||!dlg.open)return;
  // tras "siguiente proyecto", vuelve a su lugar en el índice si está a la vista
  if(!origin){const el=$(`.ix[data-p="${cur}"] .ix-img`);if(el&&document.documentElement.className.indexOf('flying')<0)origin={el}}
  const r=home(),c=$('.c-cover',sheet);
  if(motion){busy=true;
-  if(seen(r)){sheet.scrollTop=0;const b=c.getBoundingClientRect(),f=fly(P[cur].star?contain(b):b,r,650);c.style.visibility='hidden';
+  if(seen(r)){sheet.scrollTop=0;const b=c.getBoundingClientRect(),f=fly(b,r,650);c.style.visibility='hidden';
    sheet.animate([{opacity:1},{opacity:0}],{duration:420,easing:'linear',fill:'forwards'});try{await f.done}catch(e){}
    if(origin.el)origin.el.style.visibility='';f.el.remove()}
   else{try{await sheet.animate([{opacity:1},{opacity:0}],{duration:250,easing:'linear',fill:'forwards'}).finished}catch(e){}}

@@ -11,10 +11,9 @@ const ramp = (p, a, b) => clamp((p - a) / (b - a));
 const smooth = (p, a, b) => { const t = ramp(p, a, b); return t * t * (3 - 2 * t); };
 const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-const RATIO = 16 / 10;          // proporción de las piezas en la cinta
 const FIRST = .2, LAST = .645; // tramo en que los 8 proyectos pasan al frente
 
-/* Imágenes de la cinta. crop = zona útil en px [x, y, ancho, alto]; top = anclar arriba */
+/* Imágenes de la cinta. Cada una conserva su proporción: nada se recorta. far = solo en el tramo lejano */
 const ART = {
   palpito:   [{ k: '4f76c517' }, { k: 'e05fc902' }],
   beneath:   [{ k: 'de63bb90' }, { k: '69a74f3e', far: true }],
@@ -22,7 +21,7 @@ const ART = {
   portales:  [{ k: '8938fd6e' }, { k: '927c112b' }],
   gesath:    [{ k: '3533d145' }, { k: 'gesath-guia' }],
   flex:      [{ k: 'ab8e81c3' }],
-  grm:       [{ k: 'grm-email1', top: true }],
+  grm:       [{ k: 'grm-portada' }],
   rotaria:   [{ k: 'rotaria' }]
 };
 
@@ -183,7 +182,7 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
       mesh.userData.n = n;
       world.add(mesh);
       const depth = o.cover ? 0 : (behind[o.i] = (behind[o.i] || 0) + 1);
-      pieces.push({ ...o, n, mesh, depth, hover: 0, ready: false });
+      pieces.push({ ...o, n, mesh, depth, ratio: SIZE[o.a.k][0] / SIZE[o.a.k][1], hover: 0, ready: false });
     });
     applyMaps();
   }
@@ -200,28 +199,28 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
   // Recorte tipo object-fit: cover para la proporción que tenga la pieza en este instante
   function crop(o, ratio) {
     const img = o.mesh.material.map.image, iw = img.width, ih = img.height;
-    const [cx, cy, cw, ch] = o.a.crop || [0, 0, iw, ih];
-    let w = cw, h = cw / ratio;
-    if (h > ch) { h = ch; w = ch * ratio; }
-    const x = cx + (cw - w) / 2, y = o.a.top ? cy : cy + (ch - h) / 2;
+    let w = iw, h = iw / ratio;
+    if (h > ih) { h = ih; w = ih * ratio; }
+    const x = (iw - w) / 2, y = (ih - h) / 2;
     o.mesh.material.userData.win.value.set(x / iw, 1 - (y + h) / ih, w / iw, h / ih);
   }
 
   /* ---------- curva: una hélice que se abre hasta ser un anillo ---------- */
   const SAMPLES = 900, T0 = -3.4 * Math.PI, T1 = 4.6 * Math.PI;
   const len = new Float32Array(SAMPLES + 1);
-  let helix, ring, pw, gap, ringStep;
+  let helix, ring, ph, gap, ringH;
+  const mids = []; // centro de cada pieza a lo largo de la cinta
   const cur = {};
 
   function setCurves() {
     const mob = small();
-    pw = mob ? W * .60 : Math.min(W * .37, H * .66);
-    gap = pw * .022;
+    ph = mob ? W * .36 : Math.min(W * .225, H * .4); // alto de la cinta
+    gap = ph * .035;
     helix = { rx: mob ? W * .92 : W * .62, z0: -.5 * D, rz: .84 * D, x: 0, y0: mob ? -.03 * H : -.015 * H, k: .125 * H, s: mob ? .9 * H : 1.0 * H, e: .5 * H };
     ring = { rx: mob ? W * .66 : W * .43, z0: -.62 * D, rz: .52 * D, x: 0, y0: -.27 * H, k: 0, s: .74 * H, e: 0 };
     Object.assign(cur, ring); measure();
     const i0 = Math.round((0 - T0) / (T1 - T0) * SAMPLES), i1 = Math.round((2 * Math.PI - T0) / (T1 - T0) * SAMPLES);
-    ringStep = (len[i1] - len[i0]) / N;
+    ringH = (len[i1] - len[i0]) / pieces.reduce((s, o) => s + o.ratio + .06, 0);
   }
   function at(th, out) {
     const c = Math.cos(th), under = Math.max(0, -Math.PI * 1.05 - th);
@@ -248,6 +247,18 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
     while (b - a > 1) { const m = (a + b) >> 1; if (len[m] > s) b = m; else a = m; }
     return T0 + (T1 - T0) * (a + (s - len[a]) / (len[b] - len[a])) / SAMPLES;
   }
+
+  function layout(h, g) {
+    let s = 0;
+    pieces.forEach((o, n) => { mids[n] = s + o.ratio * h / 2; s += o.ratio * h + g; });
+    return s / N;
+  }
+  const along = (f, avg) => {
+    if (f <= 0) return mids[0] + f * avg;
+    if (f >= N - 1) return mids[N - 1] + (f - N + 1) * avg;
+    const k = Math.floor(f);
+    return lerp(mids[k], mids[k + 1], f - k);
+  };
 
   // Qué pieza está al frente. Cada portada frena un poco al llegar al centro.
   let lead = 10;
@@ -280,7 +291,7 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
     cur.e -= helix.e * 1.1 * up; cur.x += W * .75 * up;
     cur.rz *= 1 + Math.abs(bend) * .05;
     measure();
-    const step = lerp(pw + gap, ringStep, m), w = lerp(pw, ringStep * .95, m), h = w / RATIO;
+    const h = lerp(ph, ringH, m), avg = layout(h, lerp(gap, ringH * .06, m)), here = along(f, avg);
     const far = cur.z0 - cur.rz, near = Math.min(cur.z0 + cur.rz, 0);
     const c = [0, 0, 0], a = [0, 0, 0], b = [0, 0, 0];
 
@@ -289,7 +300,7 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
       const slot = slots[o.i];
       const delay = o.cover ? .03 + .006 * o.i : 0;
       const t = inOut(ramp(p, .795 + delay, .895 + delay));
-      const mid = (f - o.n) * step, pos = o.mesh.geometry.attributes.position, col = o.mesh.geometry.attributes.color;
+      const w = o.ratio * h, mid = here - mids[o.n], pos = o.mesh.geometry.attributes.position, col = o.mesh.geometry.attributes.color;
       // destino plano: la portada sube con el scroll y la pieza la acompaña
       const sw = slot ? slot.w * (o.cover ? 1 : .97) : 0, sh = slot ? slot.h * (o.cover ? 1 : .97) : 0;
       const sx = slot ? slot.x - W / 2 : 0, sy = slot ? H / 2 - (slot.y + (1 - p) * travel) : -H, sz = -3 * o.depth;
@@ -323,7 +334,7 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
       }
       pos.needsUpdate = col.needsUpdate = true;
       o.mesh.geometry.boundingSphere = null;
-      crop(o, slot ? lerp(w, sw, t) / lerp(h, sh, t) : RATIO);
+      crop(o, slot ? lerp(w, sw, t) / lerp(h, sh, t) : o.ratio);
       o.mesh.visible = !(t >= 1 && !slot);
     }
 
@@ -341,6 +352,13 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
     t.textContent = P[i].n;
     c.textContent = tx(P[i].cat);
     now.classList.remove('swap'); void now.offsetWidth; now.classList.add('swap');
+  }
+
+  // El índice HTML se enciende según p, también cuando el escenario ya no está en pantalla
+  function showIndex() {
+    root.style.setProperty('--txt', ramp(p, .9, .985));
+    root.style.setProperty('--img', p >= .999 ? 1 : ramp(p, .985, .998));
+    root.classList.toggle('flying', p < .985);
   }
 
   function draw(time) {
@@ -391,9 +409,7 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
     skip.style.opacity = start * (1 - ramp(p, .7, .76));
     skip.style.visibility = p > .76 ? 'hidden' : '';
     now.style.opacity = ramp(p, .18, .205) * (1 - ramp(p, .65, .68));
-    root.style.setProperty('--txt', ramp(p, .9, .985));
-    root.style.setProperty('--img', p >= .999 ? 1 : ramp(p, .985, .998));
-    root.classList.toggle('flying', p < .985);
+    showIndex();
     renderer.render(scene, camera);
   }
 
@@ -410,7 +426,7 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
     setCurves();
     // cuántas piezas de recorrido necesita la cabeza de la cinta para empezar fuera de cuadro
     Object.assign(cur, helix); measure();
-    lead = -len[Math.round((-2.05 * Math.PI - T0) / (T1 - T0) * SAMPLES)] / (pw + gap);
+    lead = -len[Math.round((-2.05 * Math.PI - T0) / (T1 - T0) * SAMPLES)] / layout(ph, gap);
     buildName();
     measureSlots();
     dirty = true;
@@ -454,8 +470,8 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
   /* ---------- progreso y reloj compartido ---------- */
   const trigger = ScrollTrigger.create({
     trigger: intro, start: 'top top', end: () => '+=' + (intro.offsetHeight - stage.offsetHeight), invalidateOnRefresh: true,
-    onUpdate: s => { p = s.progress; dirty = true; },
-    onRefresh: s => { p = s.progress; dirty = true; }
+    onUpdate: s => { p = s.progress; dirty = true; showIndex(); },
+    onRefresh: s => { p = s.progress; dirty = true; showIndex(); }
   });
   let last = -1, lastP = 0;
   const tick = (time, dt) => {
