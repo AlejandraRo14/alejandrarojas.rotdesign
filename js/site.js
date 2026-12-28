@@ -102,7 +102,7 @@ addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;spl
 document.fonts.ready.then(()=>{splitLead();fitContact()});
 
 /* ---------- vista de caso ---------- */
-const dlg=$('#dlg'),sheet=$('#mb'),TALL=/^(grm-|gesath-(?!brand))/;
+const dlg=$('#dlg'),sheet=$('#mb'),TALL=/^grm-/;
 let cur=0,origin=null,busy=false;
 function fill(i){
  cur=(i+P.length)%P.length;const p=P[cur],t=T[L],nx=P[(cur+1)%P.length];
@@ -112,12 +112,15 @@ function fill(i){
  const go=[p.live&&`<a class="btn" href="${p.live[0]}" target="_blank" rel="noopener">${t[p.live[1]]}</a>`,p.link&&`<a class="btn" href="${p.link}" target="_blank" rel="noopener">${t.beh}</a>`].filter(Boolean).join('');
  // las piezas altas van completas, en columnas de máximo 640 px
  const cols=innerWidth>900&&tall.length>1?[tall.filter((_,k)=>k%2===0),tall.filter((_,k)=>k%2)]:tall.length?[tall]:[];
+ // galería por filas: todas las piezas de una fila comparten altura
+ const pic=k=>`<img src="${src(k)}" alt="${p.n}" width="${SIZE[k][0]}" height="${SIZE[k][1]}" loading="lazy">`;
+ const rowsHTML=p.rows&&`<div class="gal-rows">${p.rows.map(r=>r.cols?`<div class="gr-cols">${r.cols.map(c=>`<div>${c.map(k=>`<figure>${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`:`<div class="gr n${r.length}">${r.map(k=>`<figure style="flex:${(SIZE[k][0]/SIZE[k][1]).toFixed(4)} 1 0">${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`;
  sheet.innerHTML=`<div class="mtop"><button id="mback">${t.back}</button><button id="mx">${t.close}</button></div>
  <div class="c-cover${p.star?' whole':''}">${cover(p)}</div>
  <div class="c-head"><p class="c-k">${F[p.f][L]}</p><h2 id="ctitle">${p.n}</h2></div>
  <div class="c-text g12"><div class="c-main">${p.d[L].map(s=>`<p>${s}</p>`).join('')}${p.deliv?`<h3>${t.deliv}</h3><ul>${p.deliv[L].map(d=>`<li>${d}</li>`).join('')}</ul>`:''}${go?`<div class="c-go">${go}</div>`:''}</div>
  <dl class="facts">${meta.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
- ${imgs.length?`<div class="gal">${wide.map((k,n)=>`<figure${wide.length%2&&!n?' class="full"':''}>${im(k)}</figure>`).join('')}${cols.map(c=>`<div class="tallcol${cols.length===1?' full':''}">${c.map(k=>`<figure>${im(k)}</figure>`).join('')}</div>`).join('')}</div>`:''}
+ ${rowsHTML||''}${imgs.length?`<div class="gal">${wide.map((k,n)=>`<figure${wide.length%2&&!n?' class="full"':''}>${im(k)}</figure>`).join('')}${cols.map(c=>`<div class="tallcol${cols.length===1?' full':''}">${c.map(k=>`<figure>${im(k)}</figure>`).join('')}</div>`).join('')}</div>`:''}
  <button class="mnext" id="mn"><small>${t.next} →</small><b>${nx.n}</b></button>`;
  fillRotaria();sheet.scrollTop=0;
  $('#mx').onclick=$('#mback').onclick=closeP;

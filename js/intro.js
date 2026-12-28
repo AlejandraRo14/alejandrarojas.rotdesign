@@ -20,7 +20,7 @@ const ART = {
   beneath:   [{ k: 'de63bb90' }, { k: '69a74f3e', far: true }],
   crowncode: [{ k: '44a78ec9' }, { k: '75e85daa' }],
   portales:  [{ k: '8938fd6e' }, { k: '927c112b' }],
-  gesath:    [{ k: '3533d145' }, { k: 'gesath-brand', crop: [2, 2, 574, 438] }],
+  gesath:    [{ k: '3533d145' }, { k: 'gesath-guia' }],
   flex:      [{ k: 'ab8e81c3' }],
   grm:       [{ k: 'grm-email1', top: true }],
   rotaria:   [{ k: 'rotaria' }]

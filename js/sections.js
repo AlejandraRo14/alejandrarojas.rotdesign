@@ -55,13 +55,13 @@ export async function createContactStar({ THREE, GLTFLoader, gsap }) {
   camera.position.z = 10; scene.add(pivot);
   const { object, material } = await loadStar({ THREE, GLTFLoader, renderer });
   // luz contenida para que el texto blanco siempre se lea encima
-  material.color.setScalar(.33);
   pivot.add(object);
   let w = 1, h = 1, on = false, x = 0, y = 0, tx = 0, ty = 0;
   const size = () => {
     w = box.clientWidth; h = box.clientHeight;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth <= 760 ? 1.5 : 2));
     renderer.setSize(w, h, false);
+    material.color.setScalar(w < 900 ? .2 : .32);
     camera.aspect = w / h; camera.updateProjectionMatrix();
   };
   new ResizeObserver(size).observe(box); size();
