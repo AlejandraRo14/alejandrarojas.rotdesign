@@ -3,6 +3,8 @@
    Unidad del mundo: en el plano z = 0, 1 unidad = 1 px CSS. Por eso las piezas pueden
    aterrizar exactamente sobre las portadas HTML del índice. */
 
+import { loadStar } from './star.js';
+
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ramp = (p, a, b) => clamp((p - a) / (b - a));
@@ -128,19 +130,10 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
 
   /* ---------- estrella: modelos/estrella.glb, exportada de estrella_plateada.blend ---------- */
   const star = new THREE.Group();
-  const silver = new THREE.MeshStandardMaterial({ color: new THREE.Color(.93, .93, .94), metalness: 1, roughness: .16, flatShading: true, side: THREE.DoubleSide });
+  let silver = null;
   world.add(star);
-  const starReady = (async () => {
-    const [gltf, sky] = await Promise.all([new GLTFLoader().loadAsync('modelos/estrella.glb'), new THREE.TextureLoader().loadAsync('modelos/estudio.webp')]);
-    // El reflejo es el mismo estudio de luz del archivo de Blender
-    sky.mapping = THREE.EquirectangularReflectionMapping; sky.colorSpace = THREE.SRGBColorSpace;
-    const pm = new THREE.PMREMGenerator(renderer);
-    silver.envMap = pm.fromEquirectangular(sky).texture;
-    sky.dispose(); pm.dispose();
-    gltf.scene.traverse(o => { if (o.isMesh) o.material = silver; });
-    star.add(gltf.scene);
-    dirty = true;
-  })().catch(() => { /* sin el modelo, el resto de la intro sigue */ });
+  const starReady = loadStar({ THREE, GLTFLoader, renderer }).then(r => { silver = r.material; star.add(r.object); dirty = true; })
+    .catch(() => { /* sin el modelo, el resto de la intro sigue */ });
   const key = new THREE.DirectionalLight(0xffffff, 0);
   key.position.set(-1.1, .55, .75);
   scene.add(key);
@@ -378,12 +371,13 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
 
     // estrella
     const on = smooth(p, .61, .74) * (1 - smooth(p, .86, .955));
-    star.visible = on > .002;
+    star.visible = !!silver && on > .002;
     if (star.visible) {
       const size = (mob ? Math.min(W * .9, H * .5) : H * .66) / 4.1 * (D - ring.z0) / D;
       star.scale.setScalar(size * lerp(.78, 1, smooth(p, .61, .78)));
       star.position.set(0, .045 * H, ring.z0);
-      star.rotation.set(-.12, Math.sin(time * .22 + (p - .8) * 9) * .62, -(time * .05) % (Math.PI * 2) + (p - .8) * 1.6);
+      // la punta con el hueco siempre queda arriba: solo gira sobre su eje vertical
+      star.rotation.set(-.08, Math.sin(time * .3 + (p - .8) * 9) * .7, 0);
       silver.envMapIntensity = 1.25 * on; key.intensity = 2.2 * on;
       silver.color.setScalar(.93 * on); // sin luz, la estrella es negra sobre negro
     }
@@ -432,6 +426,16 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
     const hit = ray.intersectObjects(pieces.filter(o => o.mesh.visible).map(o => o.mesh), false)[0];
     return hit ? pieces[hit.object.userData.n] : null;
   }
+  function screenRect(o) {
+    const v = new THREE.Vector3(), a = o.mesh.geometry.attributes.position, r = stage.getBoundingClientRect();
+    let l = 1e9, t = 1e9, R = -1e9, b = -1e9;
+    for (let i = 0; i < a.count; i++) {
+      v.fromBufferAttribute(a, i).applyMatrix4(o.mesh.matrixWorld).project(camera);
+      const x = r.left + (v.x + 1) / 2 * r.width, y = r.top + (1 - v.y) / 2 * r.height;
+      l = Math.min(l, x); R = Math.max(R, x); t = Math.min(t, y); b = Math.max(b, y);
+    }
+    return { left: l, top: t, right: R, bottom: b, width: R - l, height: b - t };
+  }
   const fine = matchMedia('(hover:hover) and (pointer:fine)');
   addEventListener('pointermove', e => {
     if (!fine.matches || e.pointerType === 'touch') return;
@@ -444,7 +448,7 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
   stage.addEventListener('click', e => {
     if (e.target.closest('button')) return;
     const o = pick(e.clientX, e.clientY);
-    if (o) open(o.i);
+    if (o) open(o.i, { rect: () => screenRect(o) });
   });
 
   /* ---------- progreso y reloj compartido ---------- */
@@ -470,8 +474,7 @@ export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, leni
       pointer.moved = false;
       hovered = pointer.inside ? pick(pointer.px, pointer.py) : null;
       stage.classList.toggle('hot', !!hovered);
-      tip.classList.toggle('on', !!hovered);
-      tip.style.transform = `translate(${pointer.px + 16}px,${pointer.py + 18}px)`;
+      tip.classList.toggle('on3d', !!hovered);
     }
     for (const o of pieces) {
       const h = o === hovered ? 1 : 0;

@@ -10,7 +10,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=VT323&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Newsreader:opsz,wght@6..72,300..500&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/intro.css">
 <link rel="preload" as="image" href="img/08220145.webp">
@@ -26,13 +27,16 @@
 <script>
 /* Decide antes de pintar si habrá intro 3D, para que la página no salte */
 (function(){try{
-  var ok=!matchMedia('(prefers-reduced-motion:reduce)').matches&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap');
+  var ok=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(ok)document.documentElement.classList.add('motion');
+  ok=ok&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap');
   var g=ok&&document.createElement('canvas').getContext('webgl2');
   if(g){document.documentElement.classList.add('intro-on');var x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}
 }catch(e){}})();
-</script></head>
+</script>
+</head>
 <body>
-<div class="cur" id="cur"></div>
+<div class="tip" id="tip" aria-hidden="true" data-i="view">VIEW CASE</div>
 <nav id="nav">
   <a href="#top" data-i="nHome">HOME</a>
   <a href="#projects" data-i="nProj">PROJECTS</a>
@@ -51,7 +55,6 @@
     <p class="intro-sub" data-i="sub">BIODESIGN · BRAND IDENTITY · GRAPHIC DIGITAL · UX/UI &amp; INTERACTIVE DESIGN</p>
     <div class="now" id="now" aria-hidden="true"><span class="now-n"></span><span class="now-t"></span><span class="now-c"></span></div>
     <button class="skip" id="skip" data-i="skip">SKIP INTRO</button>
-    <div class="tip" id="tip" aria-hidden="true" data-i="view">VIEW CASE</div>
   </div>
 </header>
 
@@ -63,70 +66,57 @@
   <div class="index-grid" id="grid"></div>
 </section>
 
+<section class="book" id="book">
+  <div class="book-pin">
+    <div class="book-head"><h2 class="paren" data-i="selL">(((SELECTED WORK)))</h2></div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
-<section class="band" id="about">
-  <div class="wrap about">
-    <div class="paren red rv" data-i="aboutL">(((ABOUT)))</div>
-    <div class="rv">
-      <p data-i="a1">I'm Alejandra, a designer from Universidad de los Andes working across graphic, digital and biodesign. A background in biology shapes how I design: I look for systems, patterns and purpose before aesthetics.</p>
-      <p data-i="a2">My work covers brand identity, editorial design, social media content, email marketing, UI/UX and interactive prototypes and 3D modeling. I've designed campaigns and brand guidelines for real companies, built clickable landing pages in Figma, animated web experiences, and modeled objects in Rhino. I also use AI tools like Midjourney, Adobe Firefly, Photoshop Generative Fill and Figma AI to speed up exploration without losing craft.</p>
-    </div>
-    <div class="rv">
-      <dl class="facts">
-        <div><dt data-i="fB">Based in</dt><dd>Bogotá, Colombia</dd></div>
-        <div><dt data-i="fS">Studies</dt><dd data-i="fSv">Design, minor in Biology · Universidad de los Andes</dd></div>
-        <div><dt data-i="fE">Experience</dt><dd data-i="fEv">+3 years · GRM, Enlace, Uniandes</dd></div>
-        <div><dt data-i="fSt">Status</dt><dd><span class="dot"></span><span data-i="fStv">Open to new projects</span></dd></div>
-      </dl>
-      <a class="btn" href="#info" style="margin-top:26px"><span data-i="more">MORE ABOUT ME</span> <span class="ar">⟶</span></a>
-    </div>
-  </div>
+<section class="band g12" id="about">
+  <h2 class="paren" style="grid-column:1/-1" data-i="aboutL">(((ABOUT)))</h2>
+  <p class="lead" id="lead"></p>
+  <p class="body2" data-i="a2"></p>
+  <dl class="facts">
+    <div><dt data-i="fB">Based in</dt><dd>Bogotá, Colombia</dd></div>
+    <div><dt data-i="fS">Studies</dt><dd data-i="fSv">Design, minor in Biology · Universidad de los Andes</dd></div>
+    <div><dt data-i="fE">Experience</dt><dd data-i="fEv">+3 years · GRM, Enlace, Uniandes</dd></div>
+    <div><dt data-i="fSt">Status</dt><dd data-i="fStv">Open to new projects</dd></div>
+  </dl>
+  <a class="btn" href="#info"><span data-i="more">MORE ABOUT ME</span> <span aria-hidden="true">→</span></a>
 </section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap">
-    <div class="paren rv" data-i="selL">(((SELECTED WORK)))</div>
-    <div class="sel" id="sel"></div>
-  </div>
+<section class="band g12" id="toolset" style="padding-top:0">
+  <h2 class="paren tools-h" data-i="toolsL">(((TOOLS)))</h2>
+  <ul class="tools" id="tools"></ul>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <div class="paren rv" data-i="toolsL">(((TOOLS)))</div>
-    <div class="tools rv" id="tools"></div>
-  </div>
+<section class="band info" id="info">
+  <h2 class="paren" data-i="infoL">(((INFO)))</h2>
+  <div class="row g12"><h3 data-i="xpH">EXPERIENCE · +3 YEARS</h3><ul id="xp"></ul></div>
+  <div class="row g12"><h3 data-i="eduH">EDUCATION</h3><ul id="edu"></ul></div>
+  <div class="row g12"><h3 data-i="svcH">SERVICES</h3><ul id="svc"></ul></div>
+  <div class="row g12"><h3 data-i="lgH">LANGUAGES</h3><ul id="lg"></ul></div>
 </section>
 
-<section class="band" id="info" style="background:var(--bg2)">
-  <div class="wrap">
-    <div class="paren rv" data-i="infoL">(((INFO)))</div>
-    <div class="info">
-      <div class="rv"><h3 data-i="xpH">EXPERIENCE · +3 YEARS</h3><ul class="list" id="xp"></ul>
-        <h3 style="margin-top:34px" data-i="eduH">EDUCATION</h3><ul class="list" id="edu"></ul></div>
-      <div class="rv"><h3 data-i="svcH">SERVICES</h3><ul class="list" id="svc"></ul></div>
-      <div class="rv" id="langbox"><h3 data-i="lgH">LANGUAGES</h3><ul class="list" id="lg"></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="band contact" id="contact">
-  <div class="bigstar" aria-hidden="true"><svg viewBox="0 0 412 397"><path d="M411,101 266,116 215,0 161,130 17,153 125,207 0,396 209,247 379,379 303,182ZM215,48 239,118 186,167 188,152Z" fill="#c2283f" fill-rule="evenodd"/></svg></div>
-  <div class="wrap rv">
-    <div class="paren" style="margin:0" data-i="cL">(((CONTACT)))</div>
-    <h2 data-i="cH">LET'S WORK <span>TOGETHER</span></h2>
-    <div class="mail"><a href="mailto:alejandrarot.design@gmail.com">alejandrarot.design@gmail.com</a><button class="btn" id="copy" data-i="copy">COPY EMAIL</button></div>
-    <div class="links">
+<section class="contact" id="contact">
+  <div class="flat" aria-hidden="true"><svg viewBox="0 0 412 397"><path d="M411,101 266,116 215,0 161,130 17,153 125,207 0,396 209,247 379,379 303,182ZM215,48 239,118 186,167 188,152Z" fill-rule="evenodd"/></svg></div>
+  <canvas id="gl2" aria-hidden="true"></canvas>
+  <p class="paren" data-i="cL">(((CONTACT)))</p>
+  <h2 id="big" data-i="cH">LET'S WORK <span>TOGETHER</span></h2>
+  <div class="mail"><a href="mailto:alejandrarot.design@gmail.com">alejandrarot.design@gmail.com</a><button class="btn" id="copy" data-i="copy">COPY EMAIL</button></div>
+  <div class="links">
       <a href="https://www.behance.net/alejandrarojas33" target="_blank" rel="noopener"><small>BEHANCE</small>behance.net/alejandrarojas33 ↗</a>
       <a href="https://www.linkedin.com/in/alejandra-rojas-jimenez-975216309" target="_blank" rel="noopener"><small>LINKEDIN</small>Alejandra Rojas Jiménez ↗</a>
       <div><small data-i="ph">PHONE</small>+57 317 759 2912</div>
       <div><small data-i="loc">LOCATION</small>@AROT.DESIGN · BOGOTÁ, COLOMBIA</div>
     </div>
-  </div>
 </section>
 <footer><span>@AROT.DESIGN</span><span>BOGOTA, COLOMBIA</span><span data-i="made">MADE BY ALEJANDRA ROJAS</span></footer>
 
-<dialog id="dlg" aria-label="Case study"><div id="mb"></div></dialog>
+<dialog id="dlg" aria-labelledby="ctitle" data-lenis-prevent><div class="sheet" id="mb"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/data.js"></script>

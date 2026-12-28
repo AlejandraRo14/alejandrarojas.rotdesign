@@ -10,9 +10,9 @@ if (root.classList.contains('intro-on')) {
   let late = false;
   const timer = setTimeout(() => { late = true; fallback('la carga tardó demasiado'); }, 9000);
   try {
-    const [THREE, { gsap }, { ScrollTrigger }, { default: Lenis }, { GLTFLoader }, { createIntro }] = await Promise.all([
+    const [THREE, { gsap }, { ScrollTrigger }, { default: Lenis }, { GLTFLoader }, { createIntro }, { createBook, createContactStar }] = await Promise.all([
       import('three'), import('gsap'), import('gsap/ScrollTrigger'), import('lenis'),
-      import('three/addons/loaders/GLTFLoader.js'), import('./intro.js')
+      import('three/addons/loaders/GLTFLoader.js'), import('./intro.js'), import('./sections.js')
     ]);
     if (!late) {
       gsap.registerPlugin(ScrollTrigger);
@@ -32,6 +32,13 @@ if (root.classList.contains('intro-on')) {
       const intro = await createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, lenis, fallback });
       clearTimeout(timer);
       if (late) intro.destroy();
+      createBook({ gsap, ScrollTrigger, lenis });
+      ScrollTrigger.refresh();
+      createContactStar({ THREE, GLTFLoader, gsap }).catch(() => { /* queda la estrella plana */ });
+      // el libro cambia el alto de la página: un enlace directo a una sección se corrige aquí
+      const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      lenis.resize();
+      if (goal && goal.id !== 'top') lenis.scrollTo(goal, { immediate: true, force: true });
       document.getElementById('skip').onclick = () => lenis.scrollTo('#projects', { duration: 1.2 });
     }
   } catch (e) {
