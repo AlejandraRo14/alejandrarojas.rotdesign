@@ -1,0 +1,85 @@
+/* INTRO 3D + ÍNDICE DE PROYECTOS
+   Las posiciones del nombre y de las portadas se definen aquí, en HTML.
+   js/intro.js las mide y coloca encima las piezas 3D. */
+:root{--m:max(5vw,20px);--ease:cubic-bezier(.2,.8,.2,1)}
+.intro{position:relative;height:100svh;min-height:560px}
+.stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:#000}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:none}
+.still{position:absolute;inset:0;background:url(../img/08220145.webp) 40% 70%/cover;filter:grayscale(1) brightness(1.5)}
+
+#name{position:absolute;inset:0;font-size:min(25.2vw,42svh);line-height:.85;letter-spacing:0;white-space:nowrap}
+#name .ln{position:absolute;display:block}
+#name .ln i{font-style:normal;display:inline-block}
+#name .l1{left:var(--m);top:clamp(92px,12.5svh,130px)}
+#name .l2{right:var(--m);top:calc(clamp(92px,12.5svh,130px) + .87em)}
+
+.stage .grain{position:absolute;inset:0;opacity:.05;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.intro-top,.intro-sub,.now,.skip,.tip{font:clamp(18px,1.45vw,21px)/1.25 VT323,monospace}
+.intro-top{position:absolute;left:var(--m);right:var(--m);top:clamp(62px,8.4svh,84px);display:flex;justify-content:space-between;color:var(--mute);pointer-events:none}
+.intro-sub{position:absolute;left:var(--m);bottom:clamp(22px,4.4svh,40px);margin:0;max-width:72vw;color:var(--mute);pointer-events:none}
+.skip{position:absolute;right:calc(var(--m) - 6px);bottom:calc(clamp(22px,4.4svh,40px) - 12px);min-height:44px;padding:0 6px;background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;display:none}
+.skip:hover{color:var(--red)}
+.now{position:absolute;left:var(--m);bottom:clamp(22px,4.4svh,40px);display:none;opacity:0;pointer-events:none;color:var(--mute)}
+.now span{display:block}
+.now-t{font:clamp(34px,3.6vw,54px)/.95 "Bebas Neue",Impact,sans-serif;color:#fff;margin:4px 0 6px}
+.now.swap span{animation:nowin .32s var(--ease)}
+@keyframes nowin{from{opacity:0;clip-path:inset(0 100% 0 0)}}
+.tip{position:absolute;left:0;top:0;padding:3px 10px;background:#000;color:#fff;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.tip.on{opacity:1}
+
+/* Con la intro activa: recorrido de 6 pantallas y el índice entra sobre el escenario */
+.intro-on .intro{height:600svh}
+.intro-on #gl{display:block}
+.intro-on .now,.intro-on .skip{display:block}
+.intro-on .still{display:none}
+.intro-on #name{opacity:0;pointer-events:none}
+.intro-on .intro-top,.intro-on .intro-sub,.intro-on .skip{opacity:0}
+.intro-on .index{margin-top:-100svh}
+.intro-on.flying .index{pointer-events:none}
+.intro-on .index-head,.intro-on .ix-txt{opacity:var(--txt,0)}
+.intro-on .ix-img{opacity:var(--img,0)}
+.stage.hot{cursor:pointer}
+
+/* ÍNDICE */
+.index{position:relative;z-index:1;padding:clamp(76px,11svh,110px) var(--m) clamp(80px,12vw,180px)}
+.index-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:14px 32px;margin-bottom:clamp(28px,4.6svh,48px)}
+.index-head .paren{margin:0;font-size:clamp(28px,3vw,44px);letter-spacing:0}
+.index .filters{gap:4px 26px}
+.index .filters button{border:0;padding:0;min-height:44px;color:var(--mute)}
+.index .filters button:hover{color:var(--red)}
+.index .filters button[aria-pressed=true]{background:none;color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:7px}
+.index-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:clamp(56px,8vw,120px);align-items:start}
+.ix{all:unset;box-sizing:border-box;cursor:pointer;display:block}
+.ix.hide{display:none}
+.ix:focus-visible{outline:2px solid var(--red);outline-offset:6px}
+.ix-img{display:block;overflow:hidden;background:#000;aspect-ratio:16/9}
+.ix-img img{width:100%;height:100%;object-fit:cover}
+.ix-txt{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+.ix-n,.ix-c{font:19px/1.2 VT323,monospace;color:var(--mute)}
+.ix-t{font:400 clamp(30px,3vw,46px)/.95 "Bebas Neue",Impact,sans-serif;transition:color .25s}
+.ix-c{grid-column:2;margin-top:4px}
+.ix:hover .ix-t{color:var(--red)}
+.ix-palpito{grid-column:1/8}
+.ix-beneath{grid-column:9/13;margin-top:clamp(0px,9vw,150px)}
+.ix-crowncode{grid-column:2/6}.ix-crowncode .ix-img{aspect-ratio:3/2}
+.ix-portales{grid-column:7/13;margin-top:clamp(0px,5vw,90px)}
+.ix-gesath{grid-column:1/6}.ix-gesath .ix-img{aspect-ratio:3/2}
+.ix-flex{grid-column:7/11;margin-top:clamp(0px,11vw,180px)}.ix-flex .ix-img{aspect-ratio:3/2}
+.ix-grm{grid-column:2/5}.ix-grm .ix-img{aspect-ratio:4/5}
+.ix-rotaria{grid-column:6/13;margin-top:clamp(0px,7vw,120px)}.ix-rotaria .ix-img{aspect-ratio:16/10}
+
+@media(max-width:760px){
+  .intro-on .intro{height:400svh}
+  #name{font-size:25.6vw}
+  #name .l1{top:104px}#name .l2{top:calc(104px + .87em)}
+  .intro-top{top:70px}
+  .intro-sub{max-width:62vw}
+  .now{max-width:66vw}
+  .index-grid{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:12px;row-gap:44px}
+  .index .filters{gap:0 20px}
+  .ix{margin-top:0!important}
+  .ix-palpito,.ix-portales,.ix-rotaria{grid-column:1/7}
+  .ix-beneath{grid-column:2/7}.ix-crowncode{grid-column:1/6}
+  .ix-gesath{grid-column:1/6}.ix-flex{grid-column:2/7}.ix-grm{grid-column:1/5}
+}
+@media(prefers-reduced-motion:reduce){.now.swap span{animation:none}}
