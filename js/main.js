@@ -1,4 +1,6 @@
 /* Carga las librerías y arranca la intro. Si algo falla, queda la portada estática. */
+// La misma ?v= de index.html pasa a los demás módulos
+const v = new URL(import.meta.url).search;
 const root = document.documentElement;
 const fallback = why => {
   if (!root.classList.contains('intro-on')) return;
@@ -12,7 +14,7 @@ if (root.classList.contains('intro-on')) {
   try {
     const [THREE, { gsap }, { ScrollTrigger }, { default: Lenis }, { GLTFLoader }, { createIntro }, { createBook, createContactStar }] = await Promise.all([
       import('three'), import('gsap'), import('gsap/ScrollTrigger'), import('lenis'),
-      import('three/addons/loaders/GLTFLoader.js'), import('./intro.js'), import('./sections.js')
+      import('three/addons/loaders/GLTFLoader.js'), import('./intro.js' + v), import('./sections.js' + v)
     ]);
     if (!late) {
       gsap.registerPlugin(ScrollTrigger);

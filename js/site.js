@@ -128,11 +128,16 @@ function fill(i){
 function stickCols(){$$('.gr-cols',sheet).forEach(g=>[...g.children].forEach(c=>{c.style.top=Math.min(70,sheet.clientHeight-c.offsetHeight-24)+'px'}))}
 addEventListener('resize',()=>{if(dlg.open)stickCols()});
 // La imagen viaja entre su sitio y la portada; object-fit evita que se estire
-function fly(from,to,ms){
+function fly(steps,ms){
  const p=P[cur],f=document.createElement('div');f.className='fly';f.innerHTML=cover(p,'');dlg.append(f);
  const k=r=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
- return{el:f,done:f.animate([k(from),k(to)],{duration:ms,easing:EASE,fill:'both'}).finished};
+ return{el:f,done:f.animate(steps.map(([r,offset])=>({...k(r),offset,easing:EASE})),{duration:ms,fill:'both'}).finished};
 }
+// Rectángulo con la proporción real de la imagen, centrado dentro de otro: así siempre se ve entera
+const whole=(r,q)=>{const w=Math.min(r.width,r.height*q),h=w/q;return{left:r.left+(r.width-w)/2,top:r.top+(r.height-h)/2,width:w,height:h}};
+// ...y completa dentro de la pantalla, aunque la pieza estuviera medio fuera
+const inside=r=>({...r,left:Math.max(0,Math.min(innerWidth-r.width,r.left)),top:Math.max(0,Math.min(innerHeight-r.height,r.top))});
+const start=(r,q)=>origin.el?whole(r,q):inside(whole(r,q));
 const seen=r=>r&&r.width>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
 const home=()=>origin?(origin.el?origin.el.getBoundingClientRect():origin.rect()):null;
 async function openP(i,from){
@@ -144,8 +149,11 @@ async function openP(i,from){
  if(!motion||P[cur].star&&!rotariaURL)return;
  if(!seen(r)){sheet.animate([{opacity:0},{opacity:1}],{duration:350,easing:'linear'});return}
  busy=true;c.style.visibility='hidden';if(origin.el)origin.el.style.visibility='hidden';
- sheet.animate([{opacity:0},{opacity:1}],{duration:420,easing:'linear'});
- const f=fly(r,c.getBoundingClientRect(),800);
+ // primero crece entera hasta llenar la pantalla; después se acomoda como portada y entra el texto
+ const q=ratio(P[cur]),full=whole({left:0,top:0,width:innerWidth,height:innerHeight},q);
+ sheet.animate([{opacity:0},{opacity:1}],{duration:380,easing:'linear'});
+ $$('.mtop,.c-head,.c-text',sheet).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:350,delay:850,easing:'linear',fill:'backwards'}));
+ const f=fly([[start(r,q),0],[full,.56],[full,.64],[c.getBoundingClientRect(),1]],1350);
  try{await f.done}catch(e){}
  c.style.visibility='';f.el.remove();busy=false;
 }
@@ -155,7 +163,7 @@ async function closeP(){
  if(!origin){const el=$(`.ix[data-p="${cur}"] .ix-img`);if(el&&document.documentElement.className.indexOf('flying')<0)origin={el}}
  const r=home(),c=$('.c-cover',sheet);
  if(motion){busy=true;
-  if(seen(r)){sheet.scrollTop=0;const b=c.getBoundingClientRect(),f=fly(b,r,650);c.style.visibility='hidden';
+  if(seen(r)){sheet.scrollTop=0;const b=c.getBoundingClientRect(),f=fly([[b,0],[start(r,ratio(P[cur])),1]],650);c.style.visibility='hidden';
    sheet.animate([{opacity:1},{opacity:0}],{duration:420,easing:'linear',fill:'forwards'});try{await f.done}catch(e){}
    if(origin.el)origin.el.style.visibility='';f.el.remove()}
   else{try{await sheet.animate([{opacity:1},{opacity:0}],{duration:250,easing:'linear',fill:'forwards'}).finished}catch(e){}}
