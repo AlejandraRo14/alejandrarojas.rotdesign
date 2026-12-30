@@ -15,18 +15,19 @@ const FIRST = .2, LAST = .645; // tramo en que los 8 proyectos pasan al frente
 
 /* Imágenes de la cinta. Cada una conserva su proporción: nada se recorta. far = solo en el tramo lejano */
 const ART = {
-  palpito:   [{ k: '4f76c517' }, { k: 'e05fc902' }],
-  beneath:   [{ k: 'de63bb90' }, { k: '69a74f3e', far: true }],
-  crowncode: [{ k: '44a78ec9' }, { k: '75e85daa' }],
-  portales:  [{ k: '8938fd6e' }, { k: '927c112b' }],
-  gesath:    [{ k: '3533d145' }, { k: 'gesath-guia' }],
-  flex:      [{ k: 'ab8e81c3' }],
-  grm:       [{ k: 'grm-portada' }],
-  rotaria:   [{ k: 'rotaria' }]
+  'julleria':     [{ k: 'c-julleria' }, { k: 'r-julleria' }],
+  'crowncode':    [{ k: 'c-crowncode' }, { k: 'r-crowncode' }],
+  'julleria-web': [{ k: 'c-julleriaweb' }, { k: 'r-julleriaweb' }],
+  'palpito':      [{ k: '4f76c517' }, { k: 'e05fc902', far: true }],
+  'gesath':       [{ k: 'gesath-linkedin' }, { k: 'gesath-guia', far: true }],
+  'flex':         [{ k: 'c-flex' }],
+  'beneath':      [{ k: 'c-beneath' }, { k: 'r-beneath' }],
+  'portales':     [{ k: '8938fd6e' }, { k: '927c112b', far: true }]
 };
 
 export async function createIntro({ THREE, GLTFLoader, gsap, ScrollTrigger, lenis, fallback }) {
-  const { P, T, open, rotaria, src, tx } = window.AROT;
+  const { T, open, rotaria, src, tx } = window.AROT;
+  const P = window.AROT.P.filter(p => !p.more); // los trabajos adicionales no van en la cinta
   const $ = s => document.querySelector(s);
   const root = document.documentElement, intro = $('.intro'), stage = $('#stage'), canvas = $('#gl');
   const index = $('#projects'), now = $('#now'), tip = $('#tip'), nameEl = $('#name'), dialog = $('#dlg');

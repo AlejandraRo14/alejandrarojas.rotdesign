@@ -25,7 +25,7 @@ const fillRotaria=()=>rotaria.then(u=>$$('[data-rotaria]').forEach(i=>i.src=u)).
 const cover=(p,alt=p.n)=>p.star?`<img data-rotaria${rotariaURL?` src="${rotariaURL}"`:''} alt="${alt}">`:`<img src="${src(p.img)}" alt="${alt}">`;
 
 /* ---------- páginas del libro: segunda imagen de cada proyecto ---------- */
-const DETAIL={palpito:'e05fc902',beneath:'69a74f3e',gesath:'gesath-post',portales:'927c112b'};
+const DETAIL={julleria:'julleria-19',crowncode:'crowncode-24','julleria-web':'r-julleriaweb',beneath:'r-beneath'};
 const firstSentence=s=>(s.match(/^.*?[.:](?=\s|$)/)||[s])[0].replace(/:$/,'.');
 
 /* ---------- contenido ---------- */
@@ -34,9 +34,10 @@ function render(){
  document.documentElement.lang=L;$('#lang').textContent=L==='en'?'ES':'EN';
  $$('[data-i]').forEach(e=>{const v=T[L][e.dataset.i];if(v!=null)e.innerHTML=v});
  $('#mq').textContent=TAGS.repeat(8);
- $('#track').innerHTML=P.filter(p=>p.sel).sort((a,b)=>a.sel-b.sel).map(p=>`<button class="spread s${p.sel}" data-p="${P.indexOf(p)}"><span class="sp-a" style="aspect-ratio:${ratio(p).toFixed(4)}">${cover(p)}</span><span class="sp-b" style="aspect-ratio:${(SIZE[DETAIL[p.id]][0]/SIZE[DETAIL[p.id]][1]).toFixed(4)}"><img src="${src(DETAIL[p.id])}" alt="" loading="lazy"></span><span class="sp-t"><span class="sp-n">(${pad(p.sel)})</span><span class="sp-h">${p.n}</span><span class="sp-p">${firstSentence(p.d[L][0])}</span></span></button>`).join('');
+ $('#track').innerHTML=P.filter(p=>p.sel).sort((a,b)=>a.sel-b.sel).map(p=>`<button class="spread s${p.sel}" data-p="${P.indexOf(p)}"><span class="sp-a" style="aspect-ratio:${ratio(p).toFixed(4)};--r:${ratio(p).toFixed(4)}">${cover(p)}</span><span class="sp-b" style="aspect-ratio:${(SIZE[DETAIL[p.id]][0]/SIZE[DETAIL[p.id]][1]).toFixed(4)}"><img src="${src(DETAIL[p.id])}" alt="" loading="lazy"></span><span class="sp-t"><span class="sp-n">(${pad(p.sel)})</span><span class="sp-h">${p.n}</span><span class="sp-p">${firstSentence(p.d[L][0])}</span></span></button>`).join('');
  $('#filters').innerHTML=[['all',T[L].all],...Object.entries(F).map(([k,v])=>[k,v[L]])].map(([k,v])=>`<button data-f="${k}" aria-pressed="${filt===k}">${v}</button>`).join('');
- $('#grid').innerHTML=P.map((p,i)=>`<button class="ix ix-${p.id}" data-p="${i}"><span class="ix-img" style="aspect-ratio:${ratio(p).toFixed(4)}">${cover(p,'')}</span><span class="ix-txt"><span class="ix-n">${pad(i+1)}</span><span class="ix-t">${p.n}</span><span class="ix-c">${tx(p.cat)}${p.live?` · ${T[L].live}`:''}</span></span></button>`).join('');
+ $('#grid').innerHTML=P.map((p,i)=>p.more?'':`<button class="ix i${i+1}" data-p="${i}"><span class="ix-img" style="aspect-ratio:${ratio(p).toFixed(4)}">${cover(p,'')}</span><span class="ix-txt"><span class="ix-n">${pad(i+1)}</span><span class="ix-t">${p.n}</span><span class="ix-c">${tx(p.cat)}${p.live?` · ${T[L].live}`:''}</span></span></button>`).join('');
+ $('#more').innerHTML=P.map((p,i)=>p.more?`<li><button data-p="${i}"><b>${p.n}</b><span>${tx(p.cat)}</span></button></li>`:'').join('');
  placeFiltered();
  $('#tools').innerHTML=TOOLS.map(([n,k,g])=>`<li class="tool"><span>${n}</span><img src="${src(k)}" alt="" loading="lazy"><em>${g}</em></li>`).join('');
  $('#xp').innerHTML=XP.map(x=>`<li><span>${tx(x[0])}</span><span>${x[1]}</span><small>${tx(x[2])}</small></li>`).join('');
@@ -49,7 +50,7 @@ function render(){
 /* ---------- filtros: las piezas viajan a su nuevo sitio ---------- */
 function placeFiltered(){
  $('#grid').classList.toggle('filtered',filt!=='all');let n=0;
- $$('.ix').forEach(e=>{const on=filt==='all'||P[e.dataset.p].f===filt;e.classList.toggle('hide',!on);if(on)e.dataset.s=n++;else delete e.dataset.s});
+ $$('.ix').forEach(e=>{const on=filt==='all'||P[e.dataset.p].f.includes(filt);e.classList.toggle('hide',!on);if(on)e.dataset.s=n++;else delete e.dataset.s});
 }
 function setFilter(f){
  if(f===filt)return;
@@ -107,23 +108,26 @@ const dlg=$('#dlg'),sheet=$('#mb');
 let cur=0,origin=null,busy=false;
 function fill(i){
  cur=(i+P.length)%P.length;const p=P[cur],t=T[L],nx=P[(cur+1)%P.length];
- const meta=[[t.cat,tx(p.cat)],p.tools&&[t.tools,p.tools],p.role&&[t.role,tx(p.role)],p.year&&[t.year,p.year]].filter(Boolean);
+ const meta=[[t.cat,tx(p.cat)],p.tools&&[t.tools,p.tools],p.role&&[t.role,tx(p.role)],p.year&&[t.year,p.year],p.credit&&[t.credit,tx(p.credit)]].filter(Boolean);
  const go=[p.live&&`<a class="btn" href="${p.live[0]}" target="_blank" rel="noopener">${t[p.live[1]]}</a>`,p.link&&`<a class="btn" href="${p.link}" target="_blank" rel="noopener">${t.beh}</a>`].filter(Boolean).join('');
  // galería por filas: todas las piezas de una fila comparten altura
- const pic=k=>`<img class="p" src="${src(k)}" alt="${p.n}" width="${SIZE[k][0]}" height="${SIZE[k][1]}" loading="lazy">`;
- const rowsHTML=p.rows&&`<div class="gal-rows">${p.rows.map(r=>r.cols?`<div class="gr-cols">${r.cols.map(c=>`<div>${c.map(k=>`<figure>${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`:`<div class="gr n${r.length}">${r.map(k=>`<figure style="flex:${(SIZE[k][0]/SIZE[k][1]).toFixed(4)} 1 0;max-width:${SIZE[k][0]}px">${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`;
+ const pic=k=>VIDEO.has(k)?`<video class="p" src="img/${k}.mp4" poster="${src(k)}" width="${SIZE[k][0]}" height="${SIZE[k][1]}" muted loop playsinline preload="none" aria-label="${p.n}"${motion?'':' controls'}></video>`:`<img class="p" src="${src(k)}" alt="${p.n}" width="${SIZE[k][0]}" height="${SIZE[k][1]}" loading="lazy">`;
+ const rowsHTML=p.rows&&`<div class="gal-rows">${p.rows.map(r=>r.cols?`<div class="gr-cols${r.phone?' phone':''}">${r.cols.map(c=>`<div>${c.map(k=>`<figure>${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`:`<div class="gr n${r.length}">${r.map(k=>`<figure style="flex:${(SIZE[k][0]/SIZE[k][1]).toFixed(4)} 1 0;max-width:${SIZE[k][0]}px">${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`;
  sheet.innerHTML=`<div class="mtop"><button id="mback">${t.back}</button><button id="mx">${t.close}</button></div>
  <div class="c-top"><div class="c-cover" style="--r:${ratio(p).toFixed(4)};--w:${dims(p)[0]}px">${cover(p)}</div></div>
- <div class="c-head"><p class="c-k">${F[p.f][L]}</p><h2 id="ctitle">${p.n}</h2></div>
- <div class="c-text g12"><div class="c-main">${p.d[L].map(s=>`<p>${s}</p>`).join('')}${p.deliv?`<h3>${t.deliv}</h3><ul>${p.deliv[L].map(d=>`<li>${d}</li>`).join('')}</ul>`:''}${go?`<div class="c-go">${go}</div>`:''}</div>
+ <div class="c-head"><p class="c-k">${p.f.map(k=>F[k][L]).join(' · ')}</p><h2 id="ctitle">${p.n}</h2></div>
+ <div class="c-text g12"><div class="c-main">${p.d[L].map(s=>`<p>${s}</p>`).join('')}${p.s?`<div class="c-sec">${p.s[L].map(([h,x])=>`<section><h3>${h}</h3><p>${x}</p></section>`).join('')}</div>`:''}${p.deliv?`<h3>${t.deliv}</h3><ul>${p.deliv[L].map(d=>`<li>${d}</li>`).join('')}</ul>`:''}${go?`<div class="c-go">${go}</div>`:''}</div>
  <dl class="facts">${meta.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
  ${rowsHTML||''}
  <button class="mnext" id="mn"><small>${t.next} →</small><b>${nx.n}</b></button>`;
- fillRotaria();sheet.scrollTop=0;stickCols();
+ fillRotaria();sheet.scrollTop=0;stickCols();watchVideos();
  $('#mx').onclick=$('#mback').onclick=closeP;
  $('#mn').onclick=()=>{origin=null;fill(cur+1);$('#mx').focus({preventScroll:true});if(motion)sheet.animate([{opacity:0},{opacity:1}],{duration:350,easing:'linear'})};
  try{history.replaceState(null,'','#'+p.id)}catch(e){}
 }
+// los videos solo corren mientras se ven
+const player=motion?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!v.isConnected)return player.unobserve(v);if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:'120px'}):null;
+function watchVideos(){if(player)$$('video',sheet).forEach(v=>player.observe(v))}
 // la columna corta acompaña a la larga mientras se recorre
 function stickCols(){$$('.gr-cols',sheet).forEach(g=>[...g.children].forEach(c=>{c.style.top=Math.min(70,sheet.clientHeight-c.offsetHeight-24)+'px'}))}
 addEventListener('resize',()=>{if(dlg.open)stickCols()});
@@ -177,14 +181,14 @@ dlg.addEventListener('close',()=>{sheet.innerHTML='';emit('arot:close');try{hist
 /* ---------- eventos ---------- */
 document.addEventListener('click',e=>{
  const f=e.target.closest('[data-f]');if(f)return setFilter(f.dataset.f);
- const c=e.target.closest('[data-p]');if(c)openP(+c.dataset.p,{el:$('.ix-img,.sp-a',c)})});
+ const c=e.target.closest('[data-p]');if(c){const el=$('.ix-img,.sp-a',c);openP(+c.dataset.p,el&&{el})}});
 $('#lang').onclick=()=>{L=L==='en'?'es':'en';try{localStorage.setItem('arot-lang',L)}catch(e){}render();emit('arot:lang')};
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)};
 $('#copy').onclick=async()=>{const m='alejandrarot.design@gmail.com';try{await navigator.clipboard.writeText(m);toast(T[L].copied)}catch(e){toast(m)}};
 
 /* navegación: se esconde al bajar y marca la sección activa */
 let ly=0;const onScroll=()=>{const y=scrollY,n=$('#nav');n.classList.toggle('hide',y>ly&&y>300);n.classList.toggle('top',y<10);ly=y;
- let on='top';for(const s of ['projects','info'])if($('#'+s).getBoundingClientRect().top<160)on=s;
+ let on='top';for(const s of ['projects','info','contact'])if($('#'+s).getBoundingClientRect().top<160)on=s;
  $$('nav a').forEach(a=>{const o=a.getAttribute('href')==='#'+on;a.classList.toggle('on',o);if(o)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};
 addEventListener('scroll',onScroll,{passive:true});
 
