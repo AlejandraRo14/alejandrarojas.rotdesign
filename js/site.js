@@ -115,10 +115,10 @@ function fill(i){
  const rowsHTML=p.rows&&`<div class="gal-rows">${p.rows.map(r=>r.cols?`<div class="gr-cols${r.phone?' phone':''}">${r.cols.map(c=>`<div>${c.map(k=>`<figure>${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`:`<div class="gr n${r.length}">${r.map(k=>`<figure style="flex:${(SIZE[k][0]/SIZE[k][1]).toFixed(4)} 1 0;max-width:${SIZE[k][0]}px">${pic(k)}</figure>`).join('')}</div>`).join('')}</div>`;
  sheet.innerHTML=`<div class="mtop"><button id="mback">${t.back}</button><button id="mx">${t.close}</button></div>
  <div class="c-top"><div class="c-cover" style="--r:${ratio(p).toFixed(4)};--w:${dims(p)[0]}px">${cover(p)}</div></div>
- <div class="c-head"><p class="c-k">${p.f.map(k=>F[k][L]).join(' · ')}</p><h2 id="ctitle">${p.n}</h2></div>
- <div class="c-text g12"><div class="c-main">${p.d[L].map(s=>`<p>${s}</p>`).join('')}${p.s?`<div class="c-sec">${p.s[L].map(([h,x])=>`<section><h3>${h}</h3><p>${x}</p></section>`).join('')}</div>`:''}${p.deliv?`<h3>${t.deliv}</h3><ul>${p.deliv[L].map(d=>`<li>${d}</li>`).join('')}</ul>`:''}${go?`<div class="c-go">${go}</div>`:''}</div>
+ <div class="c-head"><p class="c-k">${p.f.map(k=>F[k][L]).join(' · ')}</p><h2 id="ctitle">${p.n}</h2>${go?`<div class="c-go">${go}</div>`:''}</div>
+ <div class="c-text g12"><div class="c-main">${p.d[L].map(s=>`<p>${s}</p>`).join('')}${p.s?`<div class="c-sec">${p.s[L].map(([h,x])=>`<section><h3>${h}</h3><p>${x}</p></section>`).join('')}</div>`:''}${p.deliv?`<h3>${t.deliv}</h3><ul>${p.deliv[L].map(d=>`<li>${d}</li>`).join('')}</ul>`:''}</div>
  <dl class="facts">${meta.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
- ${rowsHTML||''}
+ ${rowsHTML||''}${rowsHTML&&go?`<div class="c-go c-end">${go}</div>`:''}
  <button class="mnext" id="mn"><small>${t.next} →</small><b>${nx.n}</b></button>`;
  fillRotaria();sheet.scrollTop=0;stickCols();watchVideos();
  $('#mx').onclick=$('#mback').onclick=closeP;
